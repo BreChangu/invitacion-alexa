@@ -1,0 +1,475 @@
+/* =========================================================
+   ALEXA DINORAH · XV AÑOS · 20 DE MARZO DE 2027
+   Idea: el equinoccio. La invitación se abre cuando la noche
+   y el día quedan iguales, igual que ese 20 de marzo. Dentro,
+   una sola rosa como emblema, por Santa Teresita del Niño
+   Jesús y su lluvia de rosas. Papel marfil, tinta roja, oro
+   en hilo fino. Un solo tema visual, por decisión de diseño.
+   ========================================================= */
+:root {
+  color-scheme: only light;
+  --noche:  #0E1428;   /* el cielo antes de abrir */
+  --papel:  #F4EADC;   /* marfil cálido */
+  --rojo:   #8E1428;   /* rosa, acentos, sección de cierre */
+  --oro:    #B99447;   /* solo en hilos finos */
+  --tinta:  #241A1B;
+
+  --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --sans:  "Jost", "Futura", "Avenir Next", system-ui, sans-serif;
+
+  --margen: clamp(18px, 6vw, 32px);
+  --suave: cubic-bezier(.22, .61, .36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+/* La base crece con la pantalla: todo lo demás va en rem y la sigue. */
+html {
+  background: var(--papel);
+  scroll-behavior: smooth;
+  font-size: clamp(15px, 4.1vw, 17.5px);
+}
+body { min-height: 100%; }
+body {
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--serif);
+  font-size: 1.19rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body.cerrada { overflow: hidden; }
+/* grano de papel sobre todo: quita la sensación de color plano */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: .5;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .22 .13 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+h1, h2, p, ul { margin: 0; }
+.plantilla { display: none; }
+
+/* Rótulos pequeños: versalitas muy espaciadas */
+.antetitulo, .rotulo, .pista, .boton, .nota-equinoccio, .opciones li {
+  font-family: var(--sans);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: .34em;
+  font-size: .64rem;
+  line-height: 1.6;
+}
+
+.rosa { display: block; width: 66px; height: 80px; color: var(--rojo); }
+.filete { display: block; width: 44px; height: 1px; background: var(--oro); margin: 14px auto; }
+.filete-ancho {
+  display: block;
+  width: 190px;
+  max-width: 100%;
+  height: 1px;
+  background: rgba(185,148,71,.55);
+  scale: 0 1;
+  transition: scale 1.1s var(--suave) .25s;
+}
+.visible .filete-ancho, .filete-ancho.visible { scale: 1 1; }
+
+/* =========================================================
+   PORTADA
+   ========================================================= */
+.portada {
+  position: relative;
+  height: 100svh;
+  min-height: 540px;
+  overflow: hidden;
+}
+
+/* ---------- la apertura ----------
+   Capas: cielo (1) · umbral (2) · sol (3) · cubierta (4).
+   El cielo pertenece a la portada, así que cuando el amanecer
+   termina no queda nada que retirar: una sola animación. */
+.portada { --p: .86; background: var(--papel); }
+
+.cielo { position: absolute; inset: 0; z-index: 1; }
+.capa { position: absolute; inset: 0; opacity: 0; }
+.a1 {
+  background:
+    radial-gradient(1.4px 1.4px at 14% 18%, rgba(255,250,235,.85), transparent 60%),
+    radial-gradient(1.2px 1.2px at 31% 52%, rgba(255,250,235,.7), transparent 60%),
+    radial-gradient(1.6px 1.6px at 47% 23%, rgba(255,250,235,.8), transparent 60%),
+    radial-gradient(1.1px 1.1px at 22% 74%, rgba(255,250,235,.6), transparent 60%),
+    radial-gradient(1.4px 1.4px at 63% 65%, rgba(255,250,235,.7), transparent 60%),
+    radial-gradient(1.2px 1.2px at 8% 42%, rgba(255,250,235,.65), transparent 60%),
+    radial-gradient(1.5px 1.5px at 54% 86%, rgba(255,250,235,.7), transparent 60%),
+    radial-gradient(1.2px 1.2px at 38% 8%, rgba(255,250,235,.6), transparent 60%),
+    linear-gradient(170deg, #060A16 0%, var(--noche) 55%, #1B2340 100%);
+  background-repeat: no-repeat;
+}
+.a2 { background: linear-gradient(180deg, #1C2748 0%, #32457E 38%, #5A74B0 72%, #93AAD8 100%); }
+.a3 { background: linear-gradient(180deg, #7E91BD 0%, #B3C3E0 36%, #DCE4F1 70%, #F0F1F2 100%); }
+.a4 { background: var(--papel); }
+
+.umbral {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+}
+.umbral:focus-visible { outline: 2px solid var(--oro); outline-offset: -10px; }
+.mitad-noche {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--p) * 100%);
+  background:
+    radial-gradient(1.4px 1.4px at 14% 18%, rgba(255,250,235,.85), transparent 60%),
+    radial-gradient(1.2px 1.2px at 31% 52%, rgba(255,250,235,.7), transparent 60%),
+    radial-gradient(1.6px 1.6px at 47% 23%, rgba(255,250,235,.8), transparent 60%),
+    radial-gradient(1.1px 1.1px at 22% 74%, rgba(255,250,235,.6), transparent 60%),
+    radial-gradient(1.4px 1.4px at 63% 65%, rgba(255,250,235,.7), transparent 60%),
+    radial-gradient(1.2px 1.2px at 8% 42%, rgba(255,250,235,.65), transparent 60%),
+    radial-gradient(1.5px 1.5px at 54% 86%, rgba(255,250,235,.7), transparent 60%),
+    radial-gradient(1.2px 1.2px at 38% 8%, rgba(255,250,235,.6), transparent 60%),
+    linear-gradient(170deg, #060A16 0%, var(--noche) 55%, #1B2340 100%);
+  background-repeat: no-repeat;
+}
+.centro {
+  position: absolute;
+  top: 26%; bottom: 26%; left: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--oro) 18%, var(--oro) 82%, transparent);
+  opacity: .4;
+}
+.divisor {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: calc(var(--p) * 100%);
+  width: 1px;
+  background: rgba(185,148,71,.6);
+  translate: -.5px 0;
+}
+.pista {
+  position: absolute;
+  left: 50%; bottom: 8%;
+  translate: -50% 0;
+  padding: 9px 17px 8px;
+  border-radius: 100px;
+  background: rgba(14,20,40,.62);
+  color: #F3E7D3;
+  white-space: nowrap;
+  animation: respira 2.6s ease-in-out infinite;
+}
+@keyframes respira { 50% { opacity: .5; } }
+
+.sol-capa { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+/* mientras está cerrada, el toque debe llegar al umbral */
+.cerrada .cubierta { pointer-events: none; }
+.sol {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--ps, var(--p)) * 100%);
+  width: 54px; height: 54px;
+  translate: -50% -50%;
+  border: 1px solid var(--oro);
+  border-radius: 50%;
+  background: linear-gradient(90deg, #1B2340 0 50%, #FBF3E4 50% 100%);
+  box-shadow: 0 0 0 7px rgba(185,148,71,.14), 0 0 34px rgba(251,243,228,.35);
+}
+
+/* ---------- el amanecer, de un solo tirón ---------- */
+/* la noche ya cubre toda la pantalla: este relevo es invisible */
+.abriendo .umbral {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0s .18s, visibility 0s .18s;
+}
+.abriendo .capa {
+  animation-duration: 3.2s;
+  animation-timing-function: cubic-bezier(.42,0,.62,1);
+  animation-fill-mode: forwards;
+}
+.abriendo .a1 { animation-name: k1; }
+.abriendo .a2 { animation-name: k2; }
+.abriendo .a3 { animation-name: k3; }
+.abriendo .a4 { animation-name: k4; }
+@keyframes k1 { 0%{opacity:0} 4%{opacity:1} 38%{opacity:1} 58%{opacity:0} 100%{opacity:0} }
+@keyframes k2 { 0%{opacity:0} 28%{opacity:0} 48%{opacity:1} 68%{opacity:1} 82%{opacity:0} 100%{opacity:0} }
+@keyframes k3 { 0%{opacity:0} 56%{opacity:0} 80%{opacity:1} 100%{opacity:1} }
+@keyframes k4 { 0%{opacity:0} 78%{opacity:0} 100%{opacity:1} }
+
+.abriendo .sol { animation: sale-sol 2.5s cubic-bezier(.42,0,.58,1) .1s forwards; }
+@keyframes sale-sol {
+  0%   { translate: -50% -50%; scale: 1; }
+  30%  { background: #CBD9F2; border-color: rgba(226,236,255,.9);
+         box-shadow: 0 0 0 10px rgba(203,217,242,.18), 0 0 70px 18px rgba(203,217,242,.42); }
+  62%  { translate: -50% -130%; scale: 1.7; background: #EDF3FF;
+         box-shadow: 0 0 0 16px rgba(237,243,255,.22), 0 0 120px 44px rgba(226,236,255,.58); opacity: 1; }
+  82%  { opacity: .4; }
+  100% { translate: -50% -300%; scale: 3.2; background: #FBFCFF; opacity: 0; }
+}
+.abierta .umbral { display: none; }
+
+/* ---------- la cubierta ---------- */
+.cubierta {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  translate: 0 calc(var(--sc, 0) * .26px);
+  opacity: clamp(0, calc(1 - var(--sc, 0) / 620), 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 11% var(--margen) 13%;
+  text-align: center;
+  background: none;
+}
+.antetitulo { color: var(--rojo); margin-bottom: 18px; }
+.nombre {
+  font-weight: 300;
+  font-size: clamp(2.5rem, 13vw, 3.9rem);
+  line-height: 1.04;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  text-indent: .13em;
+}
+.rosa-portada { margin: 24px auto 20px; }
+.fecha-portada { display: flex; flex-direction: column; gap: 5px; }
+.fecha-portada b {
+  font-family: var(--sans);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: .3em;
+  font-size: .62rem;
+  color: var(--rojo);
+}
+.fecha-portada span { font-size: 1.4rem; font-style: italic; font-weight: 400; }
+.fecha-portada em { font-style: normal; }
+.nota-equinoccio { margin-top: 22px; color: rgba(36,26,27,.52); font-size: .58rem; }
+
+/* entrada de la cubierta, una vez abierta */
+.cubierta > * { opacity: 0; translate: 0 14px; }
+.abriendo .cubierta > * { animation: entra .9s var(--suave) forwards; }
+.abriendo .antetitulo    { animation-delay: 2.35s; }
+.abriendo .nombre        { animation-delay: 2.48s; }
+.abriendo .rosa-portada  { animation-delay: 2.66s; }
+.abriendo .fecha-portada { animation-delay: 2.82s; }
+.abriendo .nota-equinoccio { animation-delay: 2.96s; }
+.abriendo .baja          { animation-delay: 3.2s; }
+@keyframes entra { to { opacity: 1; translate: 0 0; } }
+
+.baja {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  translate: -50% 0;
+  color: var(--rojo);
+  opacity: 0;
+}
+.baja svg { display: block; animation: cabecea 2.2s ease-in-out infinite; }
+@keyframes cabecea { 50% { transform: translateY(5px); } }
+.baja:focus-visible { outline: 2px solid var(--oro); outline-offset: 6px; }
+
+/* =========================================================
+   CUERPO
+   ========================================================= */
+.seccion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 54px var(--margen);
+  text-align: center;
+}
+.rotulo { color: var(--rojo); }
+.parrafo { max-width: 22em; color: rgba(36,26,27,.82); }
+
+.cita {
+  max-width: 15em;
+  font-size: 1.65rem;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.familia { gap: 12px; padding-top: 10px; }
+.personas { font-size: 1.32rem; line-height: 1.55; }
+.personas span { font-style: italic; color: rgba(36,26,27,.5); font-size: .95rem; }
+.familia .filete-ancho { margin: 26px 0; }
+
+.cuenta {
+  position: relative;
+  max-width: none;
+  gap: 4px;
+  padding: 62px var(--margen) 58px;
+  color: var(--papel);
+  background:
+    radial-gradient(1.4px 1.4px at 12% 24%, rgba(255,250,235,.8), transparent 60%),
+    radial-gradient(1.2px 1.2px at 34% 68%, rgba(255,250,235,.6), transparent 60%),
+    radial-gradient(1.5px 1.5px at 58% 20%, rgba(255,250,235,.7), transparent 60%),
+    radial-gradient(1.1px 1.1px at 78% 58%, rgba(255,250,235,.55), transparent 60%),
+    radial-gradient(1.3px 1.3px at 88% 28%, rgba(255,250,235,.65), transparent 60%),
+    radial-gradient(1.2px 1.2px at 22% 82%, rgba(255,250,235,.6), transparent 60%),
+    linear-gradient(170deg, #070C1C 0%, var(--noche) 58%, #1B2340 100%);
+  background-repeat: no-repeat;
+}
+.cuenta .rotulo { color: rgba(185,148,71,.95); }
+.cuenta-numero b {
+  font-weight: 300;
+  font-size: clamp(3.6rem, 18vw, 5rem);
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--papel);
+}
+
+.sedes { gap: 0; padding-top: 16px; }
+.sede { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 0 30px; }
+.hora { font-family: var(--sans); font-weight: 300; letter-spacing: .14em; font-size: .95rem; }
+.lugar {
+  font-weight: 400;
+  font-size: 1.85rem;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+.direccion { font-size: 1.02rem; line-height: 1.6; color: rgba(36,26,27,.66); }
+.sedes .filete-ancho { align-self: center; }
+
+.vals {
+  display: block;
+  height: clamp(140px, 40vw, 190px); width: auto;
+  margin: 14px auto 8px;
+  color: var(--tinta);
+  opacity: 0;
+  translate: 0 18px;
+}
+.aparece.visible .vals { animation: entraVals 1.6s cubic-bezier(.22,.72,.28,1) .35s forwards; }
+@keyframes entraVals { to { opacity: 1; translate: 0 0; } }
+.destacado { font-size: clamp(1.6rem, 7vw, 2rem); font-style: italic; font-weight: 300; }
+
+.regalos .rosa-chica { width: 40px; height: 46px; margin-bottom: 8px; }
+.opciones { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+.opciones li { color: var(--tinta); }
+.opciones li::before { content: "·"; color: var(--oro); margin-right: .7em; }
+.apunte {
+  max-width: 21em;
+  margin-top: 14px;
+  font-size: .95rem;
+  font-style: italic;
+  color: rgba(36,26,27,.5);
+  text-wrap: balance;
+}
+
+/* ---------- cierre ---------- */
+.cierre {
+  max-width: none;
+  gap: 18px;
+  padding: 70px var(--margen) 64px;
+  background: var(--rojo);
+  color: var(--papel);
+}
+.cierre > * { max-width: 420px; width: 100%; }
+.rotulo.claro { color: rgba(244,234,220,.72); }
+.parrafo.claro { color: rgba(244,234,220,.78); margin: 0 auto; }
+
+.acciones { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+.limite {
+  margin: 16px 0 0;
+  font-family: var(--sans);
+  font-size: .8rem;
+  letter-spacing: .04em;
+  color: rgba(244,234,220,.58);
+}
+.limite:empty { display: none; }
+.boton {
+  display: block;
+  padding: 17px 20px 15px;
+  border: 1px solid var(--rojo);
+  color: var(--rojo);
+  text-align: center;
+  text-decoration: none;
+  transition: background .25s, color .25s;
+}
+.boton:hover { background: rgba(142,20,40,.07); }
+.boton:focus-visible { outline: 2px solid var(--oro); outline-offset: 4px; }
+.boton-principal { background: var(--papel); border-color: var(--papel); color: var(--rojo); }
+.boton-principal:hover { background: #fff; }
+.boton-claro { border-color: rgba(244,234,220,.55); color: var(--papel); }
+.boton-claro:hover { background: rgba(244,234,220,.12); }
+.boton[aria-disabled="true"] { border-style: dashed; pointer-events: none; opacity: .75; }
+.boton-principal[aria-disabled="true"] {
+  background: transparent;
+  border-color: rgba(244,234,220,.4);
+  color: rgba(244,234,220,.55);
+}
+
+.despedida {
+  margin-top: 34px;
+  font-size: 2.1rem;
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(244,234,220,.9);
+}
+
+.nota-prototipo {
+  padding: 22px var(--margen) 30px;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: .72rem;
+  color: rgba(36,26,27,.45);
+}
+
+/* aparición al deslizar, solo con JavaScript activo */
+.js .aparece > * {
+  opacity: 0;
+  translate: 0 16px;
+  transition: opacity .85s var(--suave), translate .85s var(--suave);
+}
+.js .aparece.visible > * { opacity: 1; translate: 0 0; }
+.js .aparece.visible > *:nth-child(1) { transition-delay: .04s; }
+.js .aparece.visible > *:nth-child(2) { transition-delay: .14s; }
+.js .aparece.visible > *:nth-child(3) { transition-delay: .24s; }
+.js .aparece.visible > *:nth-child(4) { transition-delay: .34s; }
+.js .aparece.visible > *:nth-child(5) { transition-delay: .44s; }
+.js .aparece.visible > *:nth-child(6) { transition-delay: .54s; }
+.js .aparece.visible > *:nth-child(7) { transition-delay: .64s; }
+
+/* =========================================================
+   RESPONSIVO
+   La escala base (html) y --margen ya se mueven solos con
+   clamp(). Aquí van los casos que el clamp no resuelve.
+   ========================================================= */
+
+/* Teléfono acostado y pantallas bajas: la portada no puede
+   exigir 540 px de alto o la cubierta se corta. */
+@media (orientation: landscape) and (max-height: 560px) {
+  .portada { min-height: 0; }
+  .cubierta { padding: 5% var(--margen); gap: 0; }
+  .antetitulo { margin-bottom: 6px; }
+  .nombre { font-size: clamp(1.9rem, 7.5vh, 3rem); }
+  .rosa-portada { margin: 10px auto 8px; scale: .78; }
+  .fecha-portada { margin-top: 6px; }
+  .nota-equinoccio { margin-top: 8px; }
+  .baja { display: none; }
+  .seccion { padding-top: 44px; padding-bottom: 44px; }
+}
+
+/* Pantallas anchas: la invitación se queda como columna
+   angosta y centrada, que es como se diseñó. Solo gana aire. */
+@media (min-width: 900px) {
+  .seccion { padding-top: 76px; padding-bottom: 76px; }
+  .cierre { padding-top: 88px; padding-bottom: 80px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01s !important; }
+  .cubierta > * { opacity: 1; translate: 0 0; }
+  .vals { opacity: 1; translate: 0 0; }
+  .js .aparece > * { opacity: 1; translate: 0 0; }
+  .filete-ancho { scale: 1 1; }
+}
