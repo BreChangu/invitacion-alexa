@@ -327,7 +327,39 @@ h1, h2, p, ul { margin: 0; }
   animation-delay: calc(2.52s + var(--i) * .065s);
 }
 @keyframes escribe { to { stroke-dashoffset: 0; } }
-.rosa-portada { margin: 24px auto 20px; }
+/* El retrato va bajo el rótulo y por debajo de él en jerarquía:
+   el nombre manda, la figura acompaña. El disco de oro detrás
+   la despega del papel sin necesidad de marco. */
+.retrato-portada {
+  display: block;
+  height: clamp(168px, 36vh, 320px);
+  width: auto;
+  max-width: 88%;
+  object-fit: contain;
+  margin: 10px auto 14px;
+  position: relative;
+}
+.retrato-portada::after { content: ""; }
+.cubierta { --disco: clamp(150px, 31vh, 280px); }
+.retrato-marco {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin: 8px auto 12px;
+}
+.retrato-marco::before {
+  content: "";
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  translate: -50% 0;
+  width: var(--disco);
+  height: var(--disco);
+  border-radius: 50%;
+  background: var(--oro);
+  opacity: .82;
+}
+.retrato-marco .retrato-portada { margin: 0; }
 .fecha-portada { display: flex; flex-direction: column; gap: 5px; }
 .fecha-portada b {
   font-family: var(--sans);
