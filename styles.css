@@ -238,6 +238,42 @@ h1, h2, p, ul { margin: 0; }
 @keyframes respira { 50% { opacity: .5; } }
 
 .sol-capa { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+
+/* =========================================================
+   LLUVIA DE ROSAS
+   A Santa Teresita se le recuerda por su lluvia de rosas, y
+   la misa es en su parroquia. Los pétalos caen detrás del
+   texto, pocos y tenues: adorno que significa algo, no nieve.
+   ========================================================= */
+.petalos {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+.abriendo .petalos { animation: entran-petalos 2s var(--suave) 4.6s forwards; }
+@keyframes entran-petalos { to { opacity: 1; } }
+
+.petalo {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--w);
+  height: auto;
+  color: var(--rojo);
+  opacity: var(--o);
+  will-change: transform;
+  animation: cae var(--d) linear var(--t) infinite;
+}
+@keyframes cae {
+  0%   { translate: 0 -12vh;  rotate: 0deg; }
+  35%  { translate: 3.5vw 28vh; }
+  70%  { translate: -2.5vw 66vh; }
+  100% { translate: 1.5vw 114vh; rotate: var(--g); }
+}
+@media (prefers-reduced-motion: reduce) { .petalos { display: none; } }
 /* mientras está cerrada, el toque debe llegar al umbral */
 .cerrada .cubierta { pointer-events: none; }
 .sol {
