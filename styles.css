@@ -10,9 +10,18 @@
   color-scheme: only light;
   --noche:  #0E1428;   /* el cielo antes de abrir */
   --papel:  #F4EADC;   /* marfil cálido */
-  --rojo:   #8E1428;   /* rosa, acentos, sección de cierre */
-  --oro:    #B99447;   /* solo en hilos finos */
-  --tinta:  #241A1B;
+
+  /* --t lo pone el script: 0 arriba, 1 abajo. El avance llega al
+     final antes que el scroll, para que el cambio no se arrastre. */
+  --t: 0;
+  --velo: 0;
+  --letra: 0;
+
+  /* La tinta y los acentos se aclaran conforme el fondo se hace azul. */
+  --tinta: color-mix(in oklab, #241A1B, #FBF7EF calc(var(--letra) * 100%));
+  --rojo:  color-mix(in oklab, #8E1428, #F2BFCB calc(var(--letra) * 100%));
+  --rojo-firme: #8E1428;   /* el cierre no se aclara: lleva su propio fondo */
+  --oro:   color-mix(in oklab, #B99447, #E7D4A6 calc(var(--letra) * 100%));
 
   --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
   --sans:  "Jost", "Futura", "Avenir Next", system-ui, sans-serif;
@@ -50,6 +59,22 @@ body::after {
   opacity: .5;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .22 .13 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+/* =========================================================
+   EL DÍA QUE CAE
+   El papel se va al azul en un tramo largo y suave que arranca
+   en el segundo acto. El script pone --velo y --letra; la letra
+   voltea al final, tapada por la banda de la cuenta regresiva.
+   ========================================================= */
+.luz {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #0C1226 0%, #16203C 52%, #273358 100%);
+  opacity: var(--velo, 0);
+}
+.portada, main { position: relative; z-index: 1; }
+
 h1, h2, p, ul { margin: 0; }
 .plantilla { display: none; }
 
@@ -65,16 +90,66 @@ h1, h2, p, ul { margin: 0; }
 
 .rosa { display: block; width: 66px; height: 80px; color: var(--rojo); }
 .filete { display: block; width: 44px; height: 1px; background: var(--oro); margin: 14px auto; }
+
+/* Encabezado de sección, con dos hilos a los lados. */
+.rotulo-seccion {
+  display: flex; align-items: center; gap: 14px;
+  width: 100%; max-width: 300px; margin: 0 auto 38px;
+  font-family: var(--sans); font-weight: 400;
+  font-size: .72rem; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--rojo);
+}
+/* Los hilos crecen desde la palabra hacia afuera.
+   Va con animation y no con transition: la regla .js .aparece > *
+   reescribe el transition de los hijos y se lo come. */
+.rotulo-seccion i { flex: 1; height: 1px; background: rgba(185,148,71,.5); }
+.rotulo-seccion i:first-child { clip-path: inset(0 0 0 100%); }
+.rotulo-seccion i:last-child  { clip-path: inset(0 100% 0 0); }
+.rotulo-seccion.visible i { animation: abreHilo 1.15s var(--suave) .3s forwards; }
+@keyframes abreHilo { to { clip-path: inset(0); } }
+.rotulo-seccion span { white-space: nowrap; }
+
+/* El acto se marca con trazos verticales que se dibujan,
+   no con un numeral compuesto: va con el rótulo del nombre. */
+.marca {
+  display: block;
+  width: 15px; height: auto;
+  margin: 0 auto 16px;
+  color: rgba(185,148,71,.95);
+}
+.marca path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.aparece.visible .marca path {
+  animation: escribe .62s cubic-bezier(.4,0,.3,1) forwards;
+  animation-delay: calc(.3s + var(--i) * .16s);
+}
+
+/* Separador punteado, como el de la primera versión. */
+.punteado {
+  display: block;
+  width: 300px; max-width: calc(100% - var(--margen) * 2);
+  height: 1px;            /* con alto 0 el IntersectionObserver nunca lo ve */
+  margin: 0 auto;
+  background-image: repeating-linear-gradient(to right,
+    rgba(185,148,71,.55) 0 6px, transparent 6px 13px);
+  clip-path: inset(0 50%);
+  transition: clip-path 1.1s var(--suave) .2s;
+}
+.punteado.visible { clip-path: inset(0 0); }
+
+/* Sin hora todavía, el renglón no deja hueco. */
+.hora:empty { display: none; }
 .filete-ancho {
   display: block;
   width: 190px;
   max-width: 100%;
   height: 1px;
   background: rgba(185,148,71,.55);
-  scale: 0 1;
-  transition: scale 1.1s var(--suave) .25s;
+  /* Se recorta, no se escala: escalado a 0 el ancho es 0
+     y el IntersectionObserver nunca lo da por visible. */
+  clip-path: inset(0 50%);
+  transition: clip-path 1.1s var(--suave) .25s;
 }
-.visible .filete-ancho, .filete-ancho.visible { scale: 1 1; }
+.visible .filete-ancho, .filete-ancho.visible { clip-path: inset(0 0); }
 
 /* =========================================================
    PORTADA
@@ -108,7 +183,7 @@ h1, h2, p, ul { margin: 0; }
   background-repeat: no-repeat;
 }
 .a2 { background: linear-gradient(180deg, #1C2748 0%, #32457E 38%, #5A74B0 72%, #93AAD8 100%); }
-.a3 { background: linear-gradient(180deg, #7E91BD 0%, #B3C3E0 36%, #DCE4F1 70%, #F0F1F2 100%); }
+.a3 { background: linear-gradient(180deg, #7E91BD 0%, #B9C4DC 36%, #DFDFDC 70%, #F2EDE2 100%); }   /* termina en tono papel, no en gris frío */
 .a4 { background: var(--papel); }
 
 .umbral {
@@ -198,6 +273,8 @@ h1, h2, p, ul { margin: 0; }
 @keyframes k3 { 0%{opacity:0} 56%{opacity:0} 80%{opacity:1} 100%{opacity:1} }
 @keyframes k4 { 0%{opacity:0} 78%{opacity:0} 100%{opacity:1} }
 
+/* El sol sube y se disuelve al ritmo del amanecer: nunca crece
+   de golpe ni se pone blanco mientras el cielo sigue oscuro. */
 .abriendo .sol { animation: sale-sol 2.5s cubic-bezier(.42,0,.58,1) .1s forwards; }
 @keyframes sale-sol {
   0%   { translate: -50% -50%; scale: 1; }
@@ -208,6 +285,9 @@ h1, h2, p, ul { margin: 0; }
   82%  { opacity: .4; }
   100% { translate: -50% -300%; scale: 3.2; background: #FBFCFF; opacity: 0; }
 }
+
+
+
 .abierta .umbral { display: none; }
 
 /* ---------- la cubierta ---------- */
@@ -227,14 +307,26 @@ h1, h2, p, ul { margin: 0; }
   background: none;
 }
 .antetitulo { color: var(--rojo); margin-bottom: 18px; }
-.nombre {
-  font-weight: 300;
-  font-size: clamp(2.5rem, 13vw, 3.9rem);
-  line-height: 1.04;
-  letter-spacing: .13em;
-  text-transform: uppercase;
-  text-indent: .13em;
+/* El nombre es un rótulo dibujado, no texto compuesto.
+   La versión en texto queda para lectores de pantalla. */
+.nombre { margin: 0; }
+.vo {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
+.titulo {
+  display: block;
+  width: min(100%, 420px);
+  height: auto;
+  margin: 0 auto;
+  color: var(--tinta);
+}
+.titulo path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.abriendo .titulo path {
+  animation: escribe .52s cubic-bezier(.5,.05,.4,1) forwards;
+  animation-delay: calc(2.52s + var(--i) * .065s);
+}
+@keyframes escribe { to { stroke-dashoffset: 0; } }
 .rosa-portada { margin: 24px auto 20px; }
 .fecha-portada { display: flex; flex-direction: column; gap: 5px; }
 .fecha-portada b {
@@ -247,17 +339,18 @@ h1, h2, p, ul { margin: 0; }
 }
 .fecha-portada span { font-size: 1.4rem; font-style: italic; font-weight: 400; }
 .fecha-portada em { font-style: normal; }
-.nota-equinoccio { margin-top: 22px; color: rgba(36,26,27,.52); font-size: .58rem; }
+.nota-equinoccio { margin-top: 22px; color: color-mix(in oklab, var(--tinta), transparent 48%); font-size: .58rem; }
 
 /* entrada de la cubierta, una vez abierta */
 .cubierta > * { opacity: 0; translate: 0 14px; }
 .abriendo .cubierta > * { animation: entra .9s var(--suave) forwards; }
 .abriendo .antetitulo    { animation-delay: 2.35s; }
 .abriendo .nombre        { animation-delay: 2.48s; }
-.abriendo .rosa-portada  { animation-delay: 2.66s; }
-.abriendo .fecha-portada { animation-delay: 2.82s; }
-.abriendo .nota-equinoccio { animation-delay: 2.96s; }
-.abriendo .baja          { animation-delay: 3.2s; }
+/* El rótulo tarda en escribirse: lo demás lo espera. */
+.abriendo .rosa-portada  { animation-delay: 4.0s; }
+.abriendo .fecha-portada { animation-delay: 4.2s; }
+.abriendo .nota-equinoccio { animation-delay: 4.35s; }
+.abriendo .baja          { animation-delay: 4.6s; }
 @keyframes entra { to { opacity: 1; translate: 0 0; } }
 
 .baja {
@@ -286,7 +379,7 @@ h1, h2, p, ul { margin: 0; }
   text-align: center;
 }
 .rotulo { color: var(--rojo); }
-.parrafo { max-width: 22em; color: rgba(36,26,27,.82); }
+.parrafo { max-width: 22em; color: color-mix(in oklab, var(--tinta), transparent 18%); }
 
 .cita {
   max-width: 15em;
@@ -299,25 +392,40 @@ h1, h2, p, ul { margin: 0; }
 
 .familia { gap: 12px; padding-top: 10px; }
 .personas { font-size: 1.32rem; line-height: 1.55; }
-.personas span { font-style: italic; color: rgba(36,26,27,.5); font-size: .95rem; }
+.personas span { font-style: italic; color: color-mix(in oklab, var(--tinta), transparent 50%); font-size: .95rem; }
 .familia .filete-ancho { margin: 26px 0; }
 
 .cuenta {
   position: relative;
   max-width: none;
   gap: 4px;
+  min-height: 58vh;
+  justify-content: center;
   padding: 62px var(--margen) 58px;
   color: var(--papel);
+  --py: 0px;
+  overflow: hidden;
+  background: linear-gradient(170deg, #070C1C 0%, var(--noche) 58%, #1B2340 100%);
+}
+/* El cielo va más lento que el scroll: la sección se mueve,
+   las estrellas se quedan atrás. */
+.cuenta::before {
+  content: "";
+  position: absolute;
+  inset: -24% 0;
   background:
     radial-gradient(1.4px 1.4px at 12% 24%, rgba(255,250,235,.8), transparent 60%),
     radial-gradient(1.2px 1.2px at 34% 68%, rgba(255,250,235,.6), transparent 60%),
     radial-gradient(1.5px 1.5px at 58% 20%, rgba(255,250,235,.7), transparent 60%),
     radial-gradient(1.1px 1.1px at 78% 58%, rgba(255,250,235,.55), transparent 60%),
     radial-gradient(1.3px 1.3px at 88% 28%, rgba(255,250,235,.65), transparent 60%),
-    radial-gradient(1.2px 1.2px at 22% 82%, rgba(255,250,235,.6), transparent 60%),
-    linear-gradient(170deg, #070C1C 0%, var(--noche) 58%, #1B2340 100%);
+    radial-gradient(1.2px 1.2px at 22% 82%, rgba(255,250,235,.6), transparent 60%);
   background-repeat: no-repeat;
+  translate: 0 var(--py);
+  pointer-events: none;
 }
+.cuenta > * { position: relative; z-index: 1; }
+
 .cuenta .rotulo { color: rgba(185,148,71,.95); }
 .cuenta-numero b {
   font-weight: 300;
@@ -336,7 +444,7 @@ h1, h2, p, ul { margin: 0; }
   line-height: 1.22;
   text-wrap: balance;
 }
-.direccion { font-size: 1.02rem; line-height: 1.6; color: rgba(36,26,27,.66); }
+.direccion { font-size: 1.02rem; line-height: 1.6; color: color-mix(in oklab, var(--tinta), transparent 34%); }
 .sedes .filete-ancho { align-self: center; }
 
 .vals {
@@ -360,7 +468,7 @@ h1, h2, p, ul { margin: 0; }
   margin-top: 14px;
   font-size: .95rem;
   font-style: italic;
-  color: rgba(36,26,27,.5);
+  color: color-mix(in oklab, var(--tinta), transparent 50%);
   text-wrap: balance;
 }
 
@@ -369,7 +477,7 @@ h1, h2, p, ul { margin: 0; }
   max-width: none;
   gap: 18px;
   padding: 70px var(--margen) 64px;
-  background: var(--rojo);
+  background: var(--rojo-firme);
   color: var(--papel);
 }
 .cierre > * { max-width: 420px; width: 100%; }
@@ -396,7 +504,7 @@ h1, h2, p, ul { margin: 0; }
 }
 .boton:hover { background: rgba(142,20,40,.07); }
 .boton:focus-visible { outline: 2px solid var(--oro); outline-offset: 4px; }
-.boton-principal { background: var(--papel); border-color: var(--papel); color: var(--rojo); }
+.boton-principal { background: var(--papel); border-color: var(--papel); color: var(--rojo-firme); }
 .boton-principal:hover { background: #fff; }
 .boton-claro { border-color: rgba(244,234,220,.55); color: var(--papel); }
 .boton-claro:hover { background: rgba(244,234,220,.12); }
@@ -415,14 +523,6 @@ h1, h2, p, ul { margin: 0; }
   color: rgba(244,234,220,.9);
 }
 
-.nota-prototipo {
-  padding: 22px var(--margen) 30px;
-  text-align: center;
-  font-family: var(--sans);
-  font-size: .72rem;
-  color: rgba(36,26,27,.45);
-}
-
 /* aparición al deslizar, solo con JavaScript activo */
 .js .aparece > * {
   opacity: 0;
@@ -430,6 +530,12 @@ h1, h2, p, ul { margin: 0; }
   transition: opacity .85s var(--suave), translate .85s var(--suave);
 }
 .js .aparece.visible > * { opacity: 1; translate: 0 0; }
+
+/* No todo entra igual: los actos llegan de su lado. */
+.js .acto.izq > * { translate: -20px 10px; }
+.js .acto.der > * { translate:  20px 10px; }
+.js .acto.visible > * { translate: 0 0; }
+
 .js .aparece.visible > *:nth-child(1) { transition-delay: .04s; }
 .js .aparece.visible > *:nth-child(2) { transition-delay: .14s; }
 .js .aparece.visible > *:nth-child(3) { transition-delay: .24s; }
