@@ -324,7 +324,7 @@ h1, h2, p, ul { margin: 0; }
 .titulo path { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .abriendo .titulo path {
   animation: escribe .52s cubic-bezier(.5,.05,.4,1) forwards;
-  animation-delay: calc(2.52s + var(--i) * .065s);
+  animation-delay: calc(2.52s + var(--i) * .052s);
 }
 @keyframes escribe { to { stroke-dashoffset: 0; } }
 /* El retrato va bajo el rótulo y por debajo de él en jerarquía:
@@ -378,12 +378,33 @@ h1, h2, p, ul { margin: 0; }
 .abriendo .cubierta > * { animation: entra .9s var(--suave) forwards; }
 .abriendo .antetitulo    { animation-delay: 2.35s; }
 .abriendo .nombre        { animation-delay: 2.48s; }
-/* El rótulo tarda en escribirse: lo demás lo espera. */
-.abriendo .rosa-portada  { animation-delay: 4.0s; }
-.abriendo .fecha-portada { animation-delay: 4.2s; }
-.abriendo .nota-equinoccio { animation-delay: 4.35s; }
-.abriendo .baja          { animation-delay: 4.6s; }
+/* El retrato no entra con los demás: tiene su propia coreografía
+   más abajo. El marco se deja ver de una vez y lo que se anima
+   son el disco y la figura. */
+.abriendo .retrato-marco { animation: none; opacity: 1; translate: 0 0; }
+.abriendo .fecha-portada { animation-delay: 5.35s; }
+.abriendo .nota-equinoccio { animation-delay: 5.5s; }
+.abriendo .baja          { animation-delay: 5.75s; }
 @keyframes entra { to { opacity: 1; translate: 0 0; } }
+
+/* =========================================================
+   EL REMATE
+   El sol se apaga a los 2.6 s y en ese mismo instante brota
+   el disco de oro donde estaba: el sol del equinoccio se
+   convierte en el halo de Alexa. Ella sube después, saliendo
+   del disco de abajo hacia arriba.
+   ========================================================= */
+.retrato-marco::before { scale: 0; }
+.abriendo .retrato-marco::before {
+  animation: brota 820ms cubic-bezier(.3,1.3,.45,1) 3.85s forwards;
+}
+@keyframes brota { to { scale: 1; } }
+
+.retrato-portada { opacity: 0; translate: 0 26px; scale: .965; }
+.abriendo .retrato-portada {
+  animation: asoma 1.05s cubic-bezier(.2,.72,.26,1) 4.25s forwards;
+}
+@keyframes asoma { to { opacity: 1; translate: 0 0; scale: 1; } }
 
 .baja {
   position: absolute;
