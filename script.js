@@ -175,7 +175,10 @@ umbral.addEventListener("keydown", (e) => {
 /* Pétalos ambientales: empiezan al revelarse la portada y mantienen ritmos desfasados. */
 const capaPetalos = $("#petalLayer");
 const coloresPetalo = ["#C81D3B", "#E85D75", "#F9D5DC", "#FF8FA3", "#E2B488"];
-for (let i = 0; i < 18; i++) {
+/* Menos pétalos en teléfono: 10 contra 18. En gama media cada
+   capa animada cuesta, y la diferencia visual es mínima. */
+const cuantosPetalos = window.innerWidth < 640 ? 10 : 18;
+for (let i = 0; i < cuantosPetalos; i++) {
   const petalo = document.createElement("span");
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   const forma = document.createElementNS("http://www.w3.org/2000/svg", "path");

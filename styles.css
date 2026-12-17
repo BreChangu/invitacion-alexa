@@ -12,8 +12,9 @@
   --oro: #E2B488;
   --tinta: #2B1D20;
 
-  --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
-  --sans:  "Jost", "Futura", "Avenir Next", system-ui, sans-serif;
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --serif:   "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --sans:    "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
   --margen: clamp(18px, 6vw, 32px);
   --suave: cubic-bezier(.22, .61, .36, 1);
@@ -457,8 +458,7 @@ h1, h2, p, ul { margin: 0; }
 .portada { height:100svh; min-height:620px; display:grid; place-items:center; padding:0; background:var(--papel); }
 .cubierta { inset:0; height:100%; padding:clamp(60px,11vh,120px) 22px 0; isolation:isolate; background:transparent; }
 .cubierta > * { opacity:1; translate:0 0; }
-.arte-portada { position:absolute; z-index:0; inset:0; width:100%; height:100%; object-fit:cover; object-position:left center; opacity:.8; pointer-events:none; }
-.cubierta::before { content:""; position:absolute; z-index:1; inset:0; pointer-events:none; background:linear-gradient(90deg,rgba(255,251,249,.06),rgba(255,251,249,.88) 32%,rgba(255,251,249,.9) 72%,rgba(255,251,249,.04)); }
+.arte-portada { position:absolute; z-index:0; inset:0; width:100%; height:100%; object-fit:contain; object-position:bottom center; opacity:1; pointer-events:none; }
 .cubierta > :not(.arte-portada):not(.lluvia-petalos) { position:relative; z-index:2; }
 .antetitulo { color:var(--rojo); font-size:.72rem; letter-spacing:.42em; margin:0 0 clamp(24px,5vh,48px); }
 .nombre { color:var(--rojo-oscuro); }
@@ -550,9 +550,8 @@ h1, h2, p, ul { margin: 0; }
  .cuenta-grid { gap:7px; }
  .cuenta-tarjeta { min-height:88px; padding:11px 3px; border-radius:14px; }
  .cuenta-tarjeta span { font-size:.55rem; letter-spacing:.1em; }
- .arte-portada { object-position:25% center; opacity:.7; }
- .cubierta::before { background:linear-gradient(180deg,rgba(255,251,249,.9) 0%,rgba(255,251,249,.9) 45%,rgba(255,251,249,.04) 100%); }
- .nombre { font-size:clamp(3.4rem,15vw,5.4rem); }
+ .arte-portada { object-position:bottom center; opacity:1; }
+  .nombre { font-size:clamp(3.4rem,15vw,5.4rem); }
  .music-control { right:14px; bottom:14px; width:48px; height:48px; }
 }
 @media (prefers-reduced-motion:reduce) {
@@ -603,21 +602,132 @@ h1, h2, p, ul { margin: 0; }
   color: var(--rojo);
 }
 
-/* 4 · Las rosas de la portada asoman en la esquina de regalos.
-       Es la misma imagen, enmascarada para que se funda con el
-       papel en vez de recortarse con borde. */
-.seccion.regalos { position: relative; overflow: hidden; }
-.seccion.regalos::before {
-  content: "";
-  position: absolute;
-  right: -12%;
-  bottom: -8%;
-  width: 66%;
-  height: 72%;
-  background: url("assets/portada-floral.png") no-repeat 90% 88% / 360% auto;
-  opacity: .52;
-  -webkit-mask-image: radial-gradient(72% 72% at 80% 78%, #000 34%, transparent 74%);
-  mask-image: radial-gradient(72% 72% at 80% 78%, #000 34%, transparent 74%);
-  pointer-events: none;
+
+/* =========================================================
+   DIRECCIÓN EDITORIAL
+   Bricolage Grotesque para lo que grita, Instrument Serif
+   para lo que susurra, Plus Jakarta Sans para lo que informa.
+   ========================================================= */
+
+html, body { overflow-x: clip; }
+
+/* --- HERO ------------------------------------------------ */
+.umbral, .portada {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-bottom: env(safe-area-inset-bottom);
 }
-.seccion.regalos > * { position: relative; z-index: 1; }
+
+.pildora-hero {
+  display: inline-flex; align-items: center; gap: 10px;
+  align-self: center;
+  padding: 9px 18px;
+  border: 1px solid rgba(200,29,59,.28);
+  border-radius: 999px;
+  background: rgba(255,251,249,.72);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  font-family: var(--sans); font-weight: 600; font-size: .68rem;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--rojo);
+}
+.pildora-hero i { font-style: normal; opacity: .45; }
+
+/* ALEXA grita, Dinorah responde. */
+.hero-name-svg { width: min(92vw, 680px); max-height: 34vh; }
+.nombre-alexa {
+  font-family: var(--display); font-weight: 800; font-size: 118px;
+  letter-spacing: -0.03em; font-style: normal;
+}
+.nombre-dinorah {
+  font-family: var(--serif); font-weight: 400; font-style: italic;
+  font-size: 128px; letter-spacing: -0.01em;
+}
+
+/* --- MARQUESINA ------------------------------------------ */
+.marquesina {
+  overflow: hidden; background: var(--rojo); color: #fff;
+  padding: 13px 0; position: relative; z-index: 3;
+}
+.marquesina-pista { display: flex; width: max-content; animation: marquesina 26s linear infinite; }
+.marquesina-pista span {
+  font-family: var(--display); font-weight: 700; font-size: .92rem;
+  letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+}
+@keyframes marquesina { to { transform: translate3d(-50%, 0, 0); } }
+
+/* --- SEDES ------------------------------------------------ */
+.num-sede {
+  display: block; font-family: var(--display); font-weight: 800;
+  font-size: clamp(3.4rem, 15vw, 5rem); line-height: .85;
+  letter-spacing: -0.03em; color: rgba(200,29,59,.12); margin-bottom: 4px;
+}
+.programa .hora {
+  display: inline-block; font-family: var(--sans); font-weight: 600;
+  font-size: .8rem; letter-spacing: .14em; text-transform: uppercase;
+  font-style: normal; color: #fff; background: var(--rojo);
+  padding: 9px 18px; border-radius: 999px;
+}
+
+/* --- CUENTA ----------------------------------------------- */
+.cuenta-grid, .cuenta .bloques, .cuenta ul {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 16px);
+}
+.cuenta b, .cuenta .numero { font-family: var(--display); font-weight: 800; letter-spacing: -0.03em; }
+
+/* --- VESTIMENTA ------------------------------------------- */
+.seccion.vestimenta .rotulo {
+  font-family: var(--display); font-weight: 800;
+  font-size: clamp(1.7rem, 8vw, 2.6rem); letter-spacing: -0.03em;
+  text-transform: uppercase; color: rgba(255,251,249,.92);
+}
+.seccion.vestimenta .destacado {
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: clamp(3rem, 15vw, 4.6rem); line-height: 1; margin-top: 2px;
+}
+.aviso-rojo {
+  display: inline-flex; align-items: center; gap: 12px;
+  margin: 26px auto 0; padding: 13px 20px;
+  border: 1px solid rgba(255,251,249,.28); border-radius: 999px;
+  font-family: var(--sans); font-size: .82rem; line-height: 1.4;
+  color: rgba(255,251,249,.9); text-align: left;
+}
+.aviso-rojo i { flex: none; width: 13px; height: 13px; border-radius: 50%; background: #E8344F; }
+
+/* --- TODO LO QUE SE TOCA ---------------------------------- */
+.boton, .musica, #mapaMisa, #mapaFiesta, #btnWhatsapp, #btnCalendario {
+  min-height: 48px;
+  display: inline-flex; align-items: center; justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquesina-pista { animation: none; }
+}
+
+/* --- ESCRITORIO ------------------------------------------- */
+@media (min-width: 768px) {
+  .arte-portada { object-position: bottom left; }
+  .cubierta { justify-content: center; padding-left: 46%; }
+  .hero-name-svg { width: min(46vw, 620px); }
+}
+
+/* El texto y la ilustración no comparten terreno: la figura ocupa
+   la franja de abajo y el bloque del nombre se queda arriba. */
+.arte-portada { top: auto; bottom: 0; height: 38vh; }
+.cubierta {
+  justify-content: flex-start;
+  padding-bottom: calc(38vh + 12px);
+  gap: 14px;
+}
+.rosa-portada { display: none; }
+.fecha-portada { font-family: var(--serif); font-size: 1.25rem; }
+.nota-equinoccio { font-family: var(--sans); font-size: .7rem; letter-spacing: .18em; }
+
+@media (min-width: 768px) {
+  .arte-portada { top: 0; height: 100%; }
+  .cubierta { padding-bottom: 0; justify-content: center; }
+}
+
+/* Sin hora todavía, la píldora no debe dejar una mancha roja. */
+.programa .hora:empty, .hora:empty { display: none; }
