@@ -44,17 +44,20 @@
   <div class="cubierta">
     <img class="arte-portada" src="assets/portada-floral.png" alt="" aria-hidden="true">
     <div class="lluvia-petalos" aria-hidden="true"></div>
-    <p class="pildora-hero"><span>Mis XV años</span><i>·</i><span>20 MAR 2027</span></p>
-    <svg class="nombre hero-name-svg" viewBox="-60 0 920 250" role="img" aria-label="Alexa Dinorah">
-      <text class="nombre-linea nombre-alexa" x="400" y="96" text-anchor="middle">ALEXA</text>
-      <text class="nombre-linea nombre-dinorah" x="400" y="214" text-anchor="middle">Dinorah</text>
-    </svg>
-    <svg class="rosa rosa-portada" aria-hidden="true"><use href="#rosa"/></svg>
-    <p class="fecha-portada">
-      <b data-campo="diaSemana">sábado</b>
-      <span><em data-campo="diaNumero">20</em> de <em data-campo="mes">marzo</em> de <em data-campo="anio">2027</em></span>
-    </p>
-    <p class="nota-equinoccio">El día que entra la primavera</p>
+    <div class="hero-copy">
+      <p class="pildora-hero"><span>Mis XV años</span><i>·</i><span>20 MAR 2027</span></p>
+      <svg class="nombre hero-name-svg" viewBox="110 0 580 252" role="img" aria-label="Alexa Dinorah">
+        <text class="nombre-linea nombre-alexa" x="400" y="96" text-anchor="middle">ALEXA</text>
+        <text class="nombre-linea nombre-dinorah" x="400" y="214" text-anchor="middle">Dinorah</text>
+      </svg>
+      <svg class="rosa rosa-portada" aria-hidden="true"><use href="#rosa"/></svg>
+      <p class="fecha-portada">
+        <b data-campo="diaSemana">sábado</b>
+        <span><em data-campo="diaNumero">20</em> de <em data-campo="mes">marzo</em> de <em data-campo="anio">2027</em></span>
+      </p>
+      <p class="nota-equinoccio">El día que entra la primavera</p>
+    </div>
+
     <a class="baja" href="#invitacion" aria-label="Ver la invitación">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 7 6-7" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
@@ -72,6 +75,8 @@
 
 <main id="invitacion">
 
+  <!-- ============ HISTORIA Y FAMILIA ============ -->
+  <div class="bloque-historia">
   <!-- ===================== LA FRASE ===================== -->
   <section class="seccion frase aparece">
     <p class="cita" data-campo="frase">Hay un día en el año en que la noche y la luz duran lo mismo. Ese día entra la primavera y yo cumplo quince. Me gustaría que estuvieras ahí.</p>
@@ -85,11 +90,13 @@
     <p class="rotulo">Mis padrinos</p>
     <p class="personas">Ismael Zavala<br><span>y</span><br>Berenice Villegas</p>
   </section>
+  </div>
 
   <!-- ===================== SEDES ===================== -->
   <section class="seccion programa">
     <h2 class="rotulo-seccion aparece"><i></i><span>Programa</span><i></i></h2>
 
+    <div class="rejilla-sedes">
     <div class="sede acto izq aparece">
       <span class="num-sede" aria-hidden="true">01</span>
       <p class="rotulo">Ceremonia religiosa</p>
@@ -99,7 +106,6 @@
       <a class="boton" id="mapaMisa" href="#" target="_blank" rel="noopener">Cómo llegar</a>
     </div>
 
-    <i class="filete-ancho aparece" aria-hidden="true"></i>
 
     <div class="sede acto der aparece">
       <span class="num-sede" aria-hidden="true">02</span>
@@ -108,6 +114,7 @@
       <h3 class="lugar">Puerta Grande</h3>
       <p class="direccion">Alexander Von Humboldt 14<br>Lomas Verdes 3ª sección<br>Naucalpan de Juárez, C.P. 53125</p>
       <a class="boton" id="mapaFiesta" href="#" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
     </div>
   </section>
 
@@ -124,6 +131,8 @@
     </div>
   </section>
 
+  <!-- ============ VESTIMENTA Y REGALOS ============ -->
+  <div class="bloque-detalles">
   <!-- ===================== VESTIMENTA ===================== -->
   <section class="seccion vestimenta aparece">
     <p class="rotulo">Dress code</p>
@@ -142,6 +151,7 @@
     </ul>
     <p class="apunte">A Santa Teresita del Niño Jesús se le recuerda por su lluvia de rosas. Aquí la lluvia es de sobres.</p>
   </section>
+  </div>
 
   <!-- ===================== CONFIRMACIÓN ===================== -->
   <section class="seccion cierre">
