@@ -105,66 +105,64 @@ if (fechaOk) {
   desactivar(btnCal, "Falta la fecha");
 }
 
-/* ---------- 3. Días que faltan ---------- */
-const DIAS = fechaOk ? Math.max(0, Math.ceil((fecha - new Date()) / 86400000)) : null;
-function cuentaSube(el) {
-  if (DIAS === null) return;
-  if (sinMovimiento) { el.textContent = DIAS; return; }
-  const t0 = performance.now(), DUR = 1100;
-  (function paso(t) {
-    const k = Math.min(1, (t - t0) / DUR);
-    el.textContent = Math.round(DIAS * (1 - Math.pow(1 - k, 3)));
-    if (k < 1) requestAnimationFrame(paso);
-  })(t0);
+/* ---------- 3. Cuenta regresiva en vivo ---------- */
+const piezasTiempo = {
+  dias: $('[data-t="dias"]'), horas: $('[data-t="horas"]'),
+  minutos: $('[data-t="minutos"]'), segundos: $('[data-t="segundos"]')
+};
+function actualizarCuenta() {
+  if (!fechaOk) return;
+  let restante = Math.max(0, fecha.getTime() - Date.now());
+  const dias = Math.floor(restante / 86400000); restante %= 86400000;
+  const horas = Math.floor(restante / 3600000); restante %= 3600000;
+  const minutos = Math.floor(restante / 60000); restante %= 60000;
+  const segundos = Math.floor(restante / 1000);
+  piezasTiempo.dias.textContent = dias;
+  piezasTiempo.horas.textContent = String(horas).padStart(2, "0");
+  piezasTiempo.minutos.textContent = String(minutos).padStart(2, "0");
+  piezasTiempo.segundos.textContent = String(segundos).padStart(2, "0");
 }
+actualizarCuenta();
+setInterval(actualizarCuenta, 1000);
 
-/* =========================================================
-   4. EL UMBRAL DEL EQUINOCCIO
-   Un toque (o el primer scroll) lo dispara. Primero el sol se va
-   al centro, que es el equinoccio; luego amanece, en 3,2 s.
-   ========================================================= */
+/* Apertura del sobre */
 const umbral = $("#umbral");
-const escena = $("#portada");
 const cuerpo = document.body;
-const CENTRO = 0.5, GLIDE = 800, AMANECER = 3300;
-let p = 0.86, abierta = false;
-
-escena.style.setProperty("--p", p);
-
-function anima(desde, hasta, dur, fin) {
-  const t0 = performance.now();
-  (function paso(t) {
-    const k = Math.min(1, (t - t0) / dur);
-    const e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2;   // suave al entrar y al salir
-    p = desde + (hasta - desde) * e;
-    escena.style.setProperty("--p", p.toFixed(4));
-    k < 1 ? requestAnimationFrame(paso) : fin();
-  })(t0);
+let abierta = false;
+const audioFondo = $("#musicaFondo");
+const controlMusica = $("#musicControl");
+function sincronizarMusica() {
+  const activo = !audioFondo.paused;
+  controlMusica.classList.toggle("is-playing", activo);
+  controlMusica.setAttribute("aria-pressed", String(activo));
+  controlMusica.setAttribute("aria-label", activo ? "Pausar música" : "Reproducir música");
 }
+async function reproducirMusica() {
+  try { await audioFondo.play(); } catch { /* el navegador puede esperar al toque en el control */ }
+  sincronizarMusica();
+}
+controlMusica.addEventListener("click", async () => {
+  if (audioFondo.paused) await reproducirMusica();
+  else { audioFondo.pause(); sincronizarMusica(); }
+});
+audioFondo.addEventListener("play", sincronizarMusica);
+audioFondo.addEventListener("pause", sincronizarMusica);
 
 function abrir() {
   if (abierta) return;
   abierta = true;
-  if (sinMovimiento) {
+  window.scrollTo(0, 0);
+  reproducirMusica();
+  cuerpo.classList.add("is-opening");
+  const duracion = sinMovimiento ? 180 : 1100;
+  setTimeout(() => {
     cuerpo.classList.remove("cerrada");
-    cuerpo.classList.add("abriendo", "abierta");
-    return;
-  }
-  // 1. las dos mitades se igualan: ahí está el equinoccio
-  anima(p, CENTRO, 700, () => {
-    escena.style.setProperty("--ps", CENTRO);          // el sol se queda al centro
-    setTimeout(() => {
-      // 2. la noche cubre el resto de día, para que el amanecer no cruce con el papel
-      anima(CENTRO, 1, 450, () => {
-        // 3. y entonces amanece, de un solo tirón
-        cuerpo.classList.add("abriendo");
-        setTimeout(() => {
-          cuerpo.classList.remove("cerrada");
-          cuerpo.classList.add("abierta");
-        }, AMANECER);
-      });
-    }, 200);
-  });
+    cuerpo.classList.add("abierta");
+    cuerpo.classList.add("is-revealed");
+    cuerpo.classList.add("hero-revealed");
+    cuerpo.classList.remove("is-opening");
+    window.scrollTo(0, 0);
+  }, duracion);
 }
 
 umbral.addEventListener("click", abrir);
@@ -172,10 +170,32 @@ umbral.addEventListener("keydown", (e) => {
   if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); }
 });
 // quien intente deslizar también la abre, en vez de quedarse atorado
-addEventListener("wheel", abrir, { passive: true, once: true });
-addEventListener("touchmove", abrir, { passive: true, once: true });
+// La mariposa es el gesto principal; el scroll no dispara la apertura por accidente.
 
-if (sinMovimiento) abrir();
+/* Pétalos ambientales: empiezan al revelarse la portada y mantienen ritmos desfasados. */
+const capaPetalos = $("#petalLayer");
+const coloresPetalo = ["#C81D3B", "#E85D75", "#F9D5DC", "#FF8FA3", "#E2B488"];
+for (let i = 0; i < 18; i++) {
+  const petalo = document.createElement("span");
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const forma = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  const ancho = 10 + (i * 7 % 13);
+  const alto = Math.round(ancho * (1.35 + (i % 3) * .1));
+  svg.setAttribute("viewBox", "0 0 24 32");
+  svg.setAttribute("width", ancho);
+  svg.setAttribute("height", alto);
+  forma.setAttribute("d", "M12 1 C20 8 23 17 12 31 C1 17 4 8 12 1Z");
+  forma.setAttribute("fill", coloresPetalo[i % coloresPetalo.length]);
+  svg.append(forma);
+  petalo.append(svg);
+  petalo.style.setProperty("--x", `${(i * 47 + 9) % 100}vw`);
+  petalo.style.setProperty("--duration", `${8 + (i * 5 % 9)}s`);
+  petalo.style.setProperty("--delay", `${-(i * 1.37 % 16)}s`);
+  petalo.style.setProperty("--sway", `${(i % 2 ? 1 : -1) * (24 + i % 5 * 9)}px`);
+  petalo.style.setProperty("--spin", `${(i % 2 ? 1 : -1) * (160 + i * 17)}deg`);
+  petalo.style.setProperty("--opacity", `${.45 + (i % 5) * .08}`);
+  capaPetalos.append(petalo);
+}
 
 /* ---------- 5. Parallax suave de la portada ---------- */
 const portada = $("#portada");
@@ -198,14 +218,10 @@ if ("IntersectionObserver" in window && !sinMovimiento) {
     e.forEach((x) => {
       if (!x.isIntersecting) return;
       x.target.classList.add("visible");
-      const n = x.target.querySelector('[data-t="dias"]');
-      if (n) cuentaSube(n);
       ojo.unobserve(x.target);
     });
   }, { threshold: 0.15 });
   bloques.forEach((b) => ojo.observe(b));
 } else {
   bloques.forEach((b) => b.classList.add("visible"));
-  const n = document.querySelector('[data-t="dias"]');
-  if (n && DIAS !== null) n.textContent = DIAS;
 }

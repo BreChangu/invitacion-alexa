@@ -27,31 +27,26 @@
 </symbol>
 </svg>
 
-<!-- ============================================================
-     PORTADA · la apertura del equinoccio
-     ============================================================ -->
+<!-- Portada floral y apertura con sello de lacre -->
 <section class="portada" id="portada">
-
-  <!-- El cielo vive en la portada, no en una capa que luego haya que quitar:
-       así el amanecer termina y ya no hay una segunda transición. -->
-  <div class="cielo" aria-hidden="true">
-    <div class="capa a1"></div><div class="capa a2"></div>
-    <div class="capa a3"></div><div class="capa a4"></div>
-  </div>
-
-  <!-- La noche, a la izquierda. Al tocar se iguala con el día y se retira. -->
   <div class="umbral" id="umbral" role="button" tabindex="0"
-       aria-label="Toca para abrir la invitación">
-    <div class="mitad-noche"></div>
-    <div class="centro"></div>
-    <div class="divisor"></div>
-    <p class="pista">Toca para abrir</p>
+       aria-label="Toca el sello para abrir la invitación">
+    <div class="sobre-cerrado" aria-hidden="true">
+      <div class="cuerpo-sobre"></div>
+      <div class="solapa-romantica"></div>
+      <div class="sello-lacre"><span>AD</span></div>
+    </div>
+    <p class="pista">Toca el sello para abrir</p>
   </div>
-  <div class="sol-capa" aria-hidden="true"><span class="sol"></span></div>
 
   <div class="cubierta">
+    <img class="arte-portada" src="assets/portada-floral.png" alt="" aria-hidden="true">
+    <div class="lluvia-petalos" aria-hidden="true"></div>
     <p class="antetitulo">Mis XV años</p>
-    <h1 class="nombre"><span>Alexa</span><i class="filete" aria-hidden="true"></i><span>Dinorah</span></h1>
+    <svg class="nombre hero-name-svg" viewBox="0 0 800 230" role="img" aria-label="Alexa Dinorah">
+      <text class="nombre-linea nombre-alexa" x="400" y="92" text-anchor="middle">Alexa</text>
+      <text class="nombre-linea nombre-dinorah" x="400" y="202" text-anchor="middle">Dinorah</text>
+    </svg>
     <svg class="rosa rosa-portada" aria-hidden="true"><use href="#rosa"/></svg>
     <p class="fecha-portada">
       <b data-campo="diaSemana">sábado</b>
@@ -63,6 +58,8 @@
     </a>
   </div>
 </section>
+
+<div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
 
 <main id="invitacion">
 
@@ -103,8 +100,13 @@
 
   <!-- ===================== CUENTA REGRESIVA ===================== -->
   <section class="seccion cuenta aparece">
-    <p class="cuenta-numero"><b data-t="dias">—</b></p>
-    <p class="rotulo">días para la primavera</p>
+    <p class="rotulo cuenta-titulo">Cuenta regresiva para mis XV</p>
+    <div class="cuenta-grid" aria-label="Tiempo restante para el evento">
+      <div class="cuenta-tarjeta"><b data-t="dias">—</b><span>Días</span></div>
+      <div class="cuenta-tarjeta"><b data-t="horas">—</b><span>Horas</span></div>
+      <div class="cuenta-tarjeta"><b data-t="minutos">—</b><span>Min</span></div>
+      <div class="cuenta-tarjeta"><b data-t="segundos">—</b><span>Seg</span></div>
+    </div>
   </section>
 
   <!-- ===================== VESTIMENTA ===================== -->
@@ -143,6 +145,11 @@
  
 </main>
 
+<audio id="musicaFondo" src="assets/musica.mp3" loop preload="none"></audio>
+<button class="music-control" id="musicControl" type="button" aria-label="Reproducir música" aria-pressed="false">
+  <svg class="music-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+  <svg class="music-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg>
+</button>
 <script src="script.js"></script>
 </body>
 </html>
