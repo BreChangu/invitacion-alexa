@@ -139,6 +139,7 @@
     <ul class="opciones">
       <li>Lluvia de sobres</li>
       <li>Regalo sorpresa</li>
+      <li class="opcion-mesa" hidden>Mesa de regalos · evento <b data-campo="mesaRegalos"></b></li>
     </ul>
     <p class="apunte">A Santa Teresita del Niño Jesús se le recuerda por su lluvia de rosas. Aquí la lluvia es de sobres.</p>
   </section>
@@ -154,12 +155,13 @@
     <p class="limite aparece" data-campo="limite"></p>
 
 
+    <p class="nota-rojo aparece">El color rojo queda reservado para la quinceañera</p>
     <p class="despedida aparece">Te espero</p>
   </section>
 
 </main>
 
-<audio id="musicaFondo" src="assets/musica.mp3" loop preload="none"></audio>
+<audio id="musicaFondo" src="assets/musica.mp3" loop preload="metadata"></audio>
 <button class="music-control" id="musicControl" type="button" aria-label="Reproducir música" aria-pressed="false">
   <svg class="music-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
   <svg class="music-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg>

@@ -460,16 +460,25 @@ h1, h2, p, ul { margin: 0; }
 .arte-portada { position:absolute; z-index:0; inset:0; width:100%; height:100%; object-fit:cover; object-position:left center; opacity:.8; pointer-events:none; }
 .cubierta::before { content:""; position:absolute; z-index:1; inset:0; pointer-events:none; background:linear-gradient(90deg,rgba(255,251,249,.06),rgba(255,251,249,.88) 32%,rgba(255,251,249,.9) 72%,rgba(255,251,249,.04)); }
 .cubierta > :not(.arte-portada):not(.lluvia-petalos) { position:relative; z-index:2; }
-.antetitulo { color:var(--rojo); font-size:.72rem; letter-spacing:.42em; margin:0 0 clamp(24px,5vh,48px); }
+/* Syl: las letras de XV anos mas grandes, aunque queden encima
+   de la quinceanera. A esta escala el interletraje de .42em
+   separaba de mas, por eso baja a .26em. */
+.antetitulo {
+  color:var(--rojo); font-weight:500;
+  font-size:clamp(1.05rem,3.4vw,1.9rem);
+  letter-spacing:.26em; line-height:1.15;
+  margin:0 0 clamp(18px,3.5vh,34px);
+}
 .nombre { color:var(--rojo-oscuro); }
 .hero-name-svg { display:block; width:min(86vw,650px); height:auto; max-height:30vh; overflow:visible; opacity:0; }
-.nombre-linea { font-family:var(--serif); font-size:100px; font-weight:300; font-style:italic; fill:var(--rojo-oscuro); fill-opacity:0; stroke:var(--rojo); stroke-width:1.2; stroke-opacity:1; stroke-dasharray:500; stroke-dashoffset:500; }
+.nombre-linea { font-family:var(--serif); font-size:100px; font-weight:400; font-style:italic; fill:var(--rojo-oscuro); fill-opacity:0; stroke:var(--rojo); stroke-width:3; paint-order:stroke; stroke-opacity:1; stroke-dasharray:500; stroke-dashoffset:500; }
 .cerrada .hero-name-svg { visibility:hidden; }
 .hero-revealed .hero-name-svg { visibility:visible; opacity:1; }
 .hero-revealed .nombre-alexa { animation:name-draw 1400ms linear forwards,name-polish 800ms ease 1200ms forwards; }
 .hero-revealed .nombre-dinorah { animation:name-draw 1400ms linear 400ms forwards,name-polish 800ms ease 1200ms forwards; }
 @keyframes name-draw { to { stroke-dashoffset:0; } }
-@keyframes name-polish { to { fill-opacity:1; stroke-opacity:.2; } }
+/* El trazo se queda al 100%: es lo que engrosa la letra. */
+@keyframes name-polish { to { fill-opacity:1; stroke-opacity:1; } }
 .hero-revealed .antetitulo { animation:hero-fade-up 750ms var(--suave) 1950ms both; }
 .hero-revealed .fecha-portada { animation:hero-fade-up 750ms var(--suave) 2050ms both; }
 .hero-revealed .nota-equinoccio { animation:hero-fade-up 750ms var(--suave) 2150ms both; }
@@ -548,7 +557,18 @@ h1, h2, p, ul { margin: 0; }
  .music-control { right:14px; bottom:14px; width:48px; height:48px; }
 }
 @media (prefers-reduced-motion:reduce) {
- .hero-revealed .nombre-linea { animation:none!important; stroke-dashoffset:0; fill-opacity:1; stroke-opacity:.2; }
+ .hero-revealed .nombre-linea { animation:none!important; stroke-dashoffset:0; fill-opacity:1; stroke-opacity:1; }
  .hero-revealed .antetitulo,.hero-revealed .fecha-portada,.hero-revealed .nota-equinoccio,.hero-revealed .baja { animation:none!important; opacity:1; translate:0 0; }
  .is-opening .solapa-romantica,.is-opening .umbral { animation-duration:180ms!important; animation-delay:0ms!important; }
 }
+
+/* Nota de cierre: el rojo es de ella. */
+.nota-rojo {
+  margin:26px auto 0; max-width:420px;
+  font-family:var(--sans); font-weight:500; font-size:.72rem;
+  letter-spacing:.2em; text-transform:uppercase; line-height:1.7;
+  color:rgba(255,251,249,.82);
+  padding-top:22px; border-top:1px solid rgba(255,251,249,.22);
+}
+/* [hidden] pierde contra el display del boton, hay que forzarlo. */
+.music-control[hidden] { display: none !important; }

@@ -6,6 +6,7 @@
 const EVENTO = {
   nombre: "Alexa Dinorah",
   frase: "",                              // la frase que elija ella
+  mesaRegalos: "",                        // num. de evento de la mesa (lo manda Syl)
   fecha: "2027-03-20T17:00",              // año-mes-día T hora:minutos (la misa)
   duracionHoras: 8,                       // para el evento del calendario
   misa: {
@@ -147,6 +148,25 @@ controlMusica.addEventListener("click", async () => {
 });
 audioFondo.addEventListener("play", sincronizarMusica);
 audioFondo.addEventListener("pause", sincronizarMusica);
+/* Si assets/musica.mp3 no esta, el control se esconde: mas vale
+   sin boton que con un boton que no hace nada. El error puede
+   saltar antes de que este script corra, asi que ademas de
+   escucharlo hay que preguntar por el estado. */
+function revisarMusica() {
+  if (audioFondo.error || audioFondo.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+    controlMusica.hidden = true;
+  }
+}
+audioFondo.addEventListener("error", revisarMusica);
+revisarMusica();
+addEventListener("load", revisarMusica);
+
+/* La mesa de regalos aparece sola en cuanto EVENTO.mesaRegalos
+   tenga el numero. */
+if (EVENTO.mesaRegalos) {
+  poner("mesaRegalos", EVENTO.mesaRegalos);
+  document.querySelectorAll(".opcion-mesa").forEach((el) => { el.hidden = false; });
+}
 
 function abrir() {
   if (abierta) return;
