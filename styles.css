@@ -92,10 +92,10 @@ h1, h2, p, ul { margin: 0; }
    Va con animation y no con transition: la regla .js .aparece > *
    reescribe el transition de los hijos y se lo come. */
 .rotulo-seccion i { flex: 1; height: 1px; background: rgba(185,148,71,.5); }
-.rotulo-seccion i:first-child { clip-path: inset(0 0 0 100%); }
-.rotulo-seccion i:last-child  { clip-path: inset(0 100% 0 0); }
+.rotulo-seccion i:first-child { -webkit-clip-path:inset(0 0 0 100%); clip-path:inset(0 0 0 100%); }
+.rotulo-seccion i:last-child  { -webkit-clip-path:inset(0 100% 0 0); clip-path:inset(0 100% 0 0); }
 .rotulo-seccion.visible i { animation: abreHilo 1.15s var(--suave) .3s forwards; }
-@keyframes abreHilo { to { clip-path: inset(0); } }
+@keyframes abreHilo { to { -webkit-clip-path:inset(0); clip-path:inset(0); } }
 .rotulo-seccion span { white-space: nowrap; }
 
 /* El acto se marca con trazos verticales que se dibujan,
@@ -120,10 +120,10 @@ h1, h2, p, ul { margin: 0; }
   margin: 0 auto;
   background-image: repeating-linear-gradient(to right,
     rgba(185,148,71,.55) 0 6px, transparent 6px 13px);
-  clip-path: inset(0 50%);
+  -webkit-clip-path:inset(0 50%); clip-path:inset(0 50%);
   transition: clip-path 1.1s var(--suave) .2s;
 }
-.punteado.visible { clip-path: inset(0 0); }
+.punteado.visible { -webkit-clip-path:inset(0 0); clip-path:inset(0 0); }
 
 /* Sin hora todavía, el renglón no deja hueco. */
 .hora:empty { display: none; }
@@ -135,16 +135,17 @@ h1, h2, p, ul { margin: 0; }
   background: rgba(185,148,71,.55);
   /* Se recorta, no se escala: escalado a 0 el ancho es 0
      y el IntersectionObserver nunca lo da por visible. */
-  clip-path: inset(0 50%);
+  -webkit-clip-path:inset(0 50%); clip-path:inset(0 50%);
   transition: clip-path 1.1s var(--suave) .25s;
 }
-.visible .filete-ancho, .filete-ancho.visible { clip-path: inset(0 0); }
+.visible .filete-ancho, .filete-ancho.visible { -webkit-clip-path:inset(0 0); clip-path:inset(0 0); }
 
 /* =========================================================
    PORTADA
    ========================================================= */
 .portada {
   position: relative;
+  height: 100vh;
   height: 100svh;
   min-height: 540px;
   overflow: hidden;
@@ -172,7 +173,7 @@ h1, h2, p, ul { margin: 0; }
 .nombre { margin: 0; }
 .vo {
   position: absolute; width: 1px; height: 1px;
-  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  overflow: hidden; -webkit-clip-path:inset(50%); clip-path:inset(50%); white-space: nowrap;
 }
 .titulo {
   display: block;
@@ -231,7 +232,7 @@ h1, h2, p, ul { margin: 0; }
 }
 .fecha-portada span { font-size: 1.4rem; font-style: italic; font-weight: 400; }
 .fecha-portada em { font-style: normal; }
-.nota-equinoccio { margin-top: 22px; color: color-mix(in oklab, var(--tinta), transparent 48%); font-size: .58rem; }
+.nota-equinoccio { margin-top: 22px; color: rgba(43,29,32,.52); color: color-mix(in oklab, var(--tinta), transparent 48%); font-size: .58rem; }
 
 /* entrada de la cubierta, una vez abierta */
 .cubierta > * { opacity: 0; translate: 0 14px; }
@@ -292,7 +293,7 @@ h1, h2, p, ul { margin: 0; }
   text-align: center;
 }
 .rotulo { color: var(--rojo); }
-.parrafo { max-width: 22em; color: color-mix(in oklab, var(--tinta), transparent 18%); }
+.parrafo { max-width: 22em; color: rgba(43,29,32,.82); color: color-mix(in oklab, var(--tinta), transparent 18%); }
 
 .cita {
   max-width: 15em;
@@ -305,7 +306,7 @@ h1, h2, p, ul { margin: 0; }
 
 .familia { gap: 12px; padding-top: 10px; }
 .personas { font-size: 1.32rem; line-height: 1.55; }
-.personas span { font-style: italic; color: color-mix(in oklab, var(--tinta), transparent 50%); font-size: .95rem; }
+.personas span { font-style: italic; color: rgba(43,29,32,.5); color: color-mix(in oklab, var(--tinta), transparent 50%); font-size: .95rem; }
 .familia .filete-ancho { margin: 26px 0; }
 
 .sedes { gap: 0; padding-top: 16px; }
@@ -317,7 +318,7 @@ h1, h2, p, ul { margin: 0; }
   line-height: 1.22;
   text-wrap: balance;
 }
-.direccion { font-size: 1.02rem; line-height: 1.6; color: color-mix(in oklab, var(--tinta), transparent 34%); }
+.direccion { font-size: 1.02rem; line-height: 1.6; color: rgba(43,29,32,.66); color: color-mix(in oklab, var(--tinta), transparent 34%); }
 .sedes .filete-ancho { align-self: center; }
 
 .vals {
@@ -341,7 +342,7 @@ h1, h2, p, ul { margin: 0; }
   margin-top: 14px;
   font-size: .95rem;
   font-style: italic;
-  color: color-mix(in oklab, var(--tinta), transparent 50%);
+  color: rgba(43,29,32,.5); color: color-mix(in oklab, var(--tinta), transparent 50%);
   text-wrap: balance;
 }
 
@@ -454,22 +455,31 @@ h1, h2, p, ul { margin: 0; }
 }
 
 /* Portada floral */
-.portada { height:100svh; min-height:620px; display:grid; place-items:center; padding:0; background:var(--papel); }
+.portada { height:100vh; height:100svh; min-height:620px; display:grid; place-items:center; padding:0; background:var(--papel); }
 .cubierta { inset:0; height:100%; padding:clamp(60px,11vh,120px) 22px 0; isolation:isolate; background:transparent; }
 .cubierta > * { opacity:1; translate:0 0; }
 .arte-portada { position:absolute; z-index:0; inset:0; width:100%; height:100%; object-fit:cover; object-position:left center; opacity:.8; pointer-events:none; }
 .cubierta::before { content:""; position:absolute; z-index:1; inset:0; pointer-events:none; background:linear-gradient(90deg,rgba(255,251,249,.06),rgba(255,251,249,.88) 32%,rgba(255,251,249,.9) 72%,rgba(255,251,249,.04)); }
 .cubierta > :not(.arte-portada):not(.lluvia-petalos) { position:relative; z-index:2; }
-.antetitulo { color:var(--rojo); font-size:.72rem; letter-spacing:.42em; margin:0 0 clamp(24px,5vh,48px); }
+/* Syl: las letras de XV anos mas grandes, aunque queden encima
+   de la quinceanera. A esta escala el interletraje de .42em
+   separaba de mas, por eso baja a .26em. */
+.antetitulo {
+  color:var(--rojo); font-weight:500;
+  font-size:clamp(1.05rem,3.4vw,1.9rem);
+  letter-spacing:.26em; line-height:1.15;
+  margin:0 0 clamp(18px,3.5vh,34px);
+}
 .nombre { color:var(--rojo-oscuro); }
 .hero-name-svg { display:block; width:min(86vw,650px); height:auto; max-height:30vh; overflow:visible; opacity:0; }
-.nombre-linea { font-family:var(--serif); font-size:100px; font-weight:300; font-style:italic; fill:var(--rojo-oscuro); fill-opacity:0; stroke:var(--rojo); stroke-width:1.2; stroke-opacity:1; stroke-dasharray:500; stroke-dashoffset:500; }
+.nombre-linea { font-family:var(--serif); font-size:100px; font-weight:400; font-style:italic; fill:var(--rojo-oscuro); fill-opacity:0; stroke:var(--rojo); stroke-width:3; paint-order:stroke; stroke-opacity:1; stroke-dasharray:500; stroke-dashoffset:500; }
 .cerrada .hero-name-svg { visibility:hidden; }
 .hero-revealed .hero-name-svg { visibility:visible; opacity:1; }
 .hero-revealed .nombre-alexa { animation:name-draw 1400ms linear forwards,name-polish 800ms ease 1200ms forwards; }
 .hero-revealed .nombre-dinorah { animation:name-draw 1400ms linear 400ms forwards,name-polish 800ms ease 1200ms forwards; }
 @keyframes name-draw { to { stroke-dashoffset:0; } }
-@keyframes name-polish { to { fill-opacity:1; stroke-opacity:.2; } }
+/* El trazo se queda al 100%: es lo que engrosa la letra. */
+@keyframes name-polish { to { fill-opacity:1; stroke-opacity:1; } }
 .hero-revealed .antetitulo { animation:hero-fade-up 750ms var(--suave) 1950ms both; }
 .hero-revealed .fecha-portada { animation:hero-fade-up 750ms var(--suave) 2050ms both; }
 .hero-revealed .nota-equinoccio { animation:hero-fade-up 750ms var(--suave) 2150ms both; }
@@ -484,9 +494,17 @@ h1, h2, p, ul { margin: 0; }
 /* Sobre romántico con sello de lacre */
 .umbral { position:fixed; inset:0; z-index:100; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px; overflow:hidden; background:var(--papel); cursor:pointer; }
 .umbral:focus-visible { outline:2px solid var(--oro); outline-offset:-8px; }
-.sobre-cerrado { position:relative; inset:auto; width:min(88vw,440px); height:auto; aspect-ratio:1.45 / 1; overflow:hidden; isolation:isolate; border:1px solid rgba(90,45,55,.08); border-radius:3px; background:linear-gradient(145deg,#D42646,#A11530); box-shadow:0 24px 60px rgba(90,45,55,.14); }
+.sobre-cerrado { position:relative; inset:auto; width:min(88vw,440px); height:auto; aspect-ratio:1.45 / 1; isolation:isolate; perspective:1200px; border:1px solid rgba(90,45,55,.08); border-radius:3px; background:linear-gradient(145deg,#D42646,#A11530); box-shadow:0 24px 60px rgba(90,45,55,.14); }
 .cuerpo-sobre { position:absolute; inset:0; background:linear-gradient(145deg,#D42646,#A11530); }
-.solapa-romantica { position:absolute; inset:0 0 auto; z-index:2; height:58%; clip-path:polygon(0 0,100% 0,50% 100%); background:linear-gradient(180deg,#E23C59 0%,#C81D3B 80%,#A11530 100%); filter:drop-shadow(0 6px 10px rgba(90,45,55,.18)); transform-origin:50% 0; transform-style:preserve-3d; backface-visibility:visible; }
+.solapa-romantica { position:absolute; inset:0 0 auto; z-index:2; height:58%;
+  /* Solo gira. El recorte vive en el hijo: Safari rasteriza el
+     clip-path en plano y luego aplica la rotacion 3D, y si van en
+     el mismo nodo el recorte queda desfasado y se ve cortado. */
+  transform-origin:50% 0; will-change:transform; }
+.solapa-cara { position:absolute; inset:0; display:block;
+  -webkit-clip-path:polygon(0 0,100% 0,50% 100%);
+          clip-path:polygon(0 0,100% 0,50% 100%);
+  background:linear-gradient(160deg,#C81D3B,#8E132B); }
 .sello-lacre { position:absolute; z-index:3; left:50%; top:58%; width:clamp(48px,11vw,62px); aspect-ratio:1; display:grid; place-items:center; translate:-50% -50%; border-radius:47% 53% 50% 46% / 52% 46% 54% 48%; color:var(--rojo-oscuro); background:radial-gradient(circle at 34% 28%,#f1d5ad 0%,var(--oro) 62%,#c99165 100%); border:1px solid rgba(255,255,255,.58); box-shadow:inset 0 2px 3px rgba(255,255,255,.35),inset 0 -3px 5px rgba(85,35,25,.16),0 4px 10px rgba(90,45,55,.18); transition:opacity 300ms ease,scale 300ms ease; }
 .sello-lacre::before { content:""; position:absolute; inset:4px; border:1px solid rgba(142,19,43,.32); border-radius:inherit; }
 .sello-lacre span { font-family:var(--serif); font-size:1.18rem; letter-spacing:.04em; }
@@ -495,14 +513,14 @@ h1, h2, p, ul { margin: 0; }
 .is-opening .solapa-romantica { animation:romantic-flap 550ms cubic-bezier(.4,0,.2,1) 250ms forwards; }
 .is-opening .umbral { animation:romantic-overlay 400ms ease 700ms forwards; }
 .abierta .umbral { display:none; }
-@keyframes romantic-flap { to { transform:perspective(1000px) rotateX(180deg); } }
+@keyframes romantic-flap { to { transform:rotateX(-178deg); } }
 @keyframes romantic-overlay { to { opacity:0; visibility:hidden; } }
 
 /* Cuenta regresiva */
 .cuenta { max-width:none; padding:56px var(--margen); gap:18px; color:#fff; background:linear-gradient(135deg,#9E1630 0%,#C81D3B 60%,#E04B66 100%); }
 .cuenta-titulo { color:rgba(255,255,255,.88); }
 .cuenta-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(8px,2vw,16px); width:min(100%,720px); }
-.cuenta-tarjeta { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-height:104px; padding:14px 8px; border:1px solid rgba(255,255,255,.3); border-radius:18px; background:rgba(255,255,255,.14); box-shadow:inset 0 1px 0 rgba(255,255,255,.18); backdrop-filter:blur(8px); }
+.cuenta-tarjeta { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-height:104px; padding:14px 8px; border:1px solid rgba(255,255,255,.3); border-radius:18px; background:rgba(255,255,255,.14); box-shadow:inset 0 1px 0 rgba(255,255,255,.18); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
 .cuenta-tarjeta b { color:#fff; font-family:var(--sans); font-size:clamp(1.6rem,5vw,2.5rem); font-weight:400; line-height:1; font-variant-numeric:tabular-nums; }
 .cuenta-tarjeta span { color:rgba(255,255,255,.84); font-family:var(--sans); font-size:.65rem; letter-spacing:.18em; text-transform:uppercase; }
 
@@ -548,7 +566,77 @@ h1, h2, p, ul { margin: 0; }
  .music-control { right:14px; bottom:14px; width:48px; height:48px; }
 }
 @media (prefers-reduced-motion:reduce) {
- .hero-revealed .nombre-linea { animation:none!important; stroke-dashoffset:0; fill-opacity:1; stroke-opacity:.2; }
+ .hero-revealed .nombre-linea { animation:none!important; stroke-dashoffset:0; fill-opacity:1; stroke-opacity:1; }
  .hero-revealed .antetitulo,.hero-revealed .fecha-portada,.hero-revealed .nota-equinoccio,.hero-revealed .baja { animation:none!important; opacity:1; translate:0 0; }
  .is-opening .solapa-romantica,.is-opening .umbral { animation-duration:180ms!important; animation-delay:0ms!important; }
+}
+
+/* Nota de cierre: el rojo es de ella. */
+.nota-rojo {
+  margin:26px auto 0; max-width:420px;
+  font-family:var(--sans); font-weight:500; font-size:.72rem;
+  letter-spacing:.2em; text-transform:uppercase; line-height:1.7;
+  color:rgba(255,251,249,.82);
+  padding-top:22px; border-top:1px solid rgba(255,251,249,.22);
+}
+/* [hidden] pierde contra el display del boton, hay que forzarlo. */
+.music-control[hidden] { display: none !important; }
+
+/* =========================================================
+   JERARQUIA DE LA PORTADA
+   El nombre pasaba de 650px (45% de una pantalla de 1440) a
+   dominar de verdad. "SABADO" y la nota del equinoccio eran
+   las dos versalitas chiquitas espaciadas: competian entre si
+   y no ganaba ninguna, asi que la nota cambia de voz en vez
+   de solo cambiar de tamano.
+   ========================================================= */
+
+/* 1 · El nombre manda */
+/* El texto solo ocupaba 341 de las 800 unidades del viewBox: el
+   57% de la caja era aire y por eso el nombre se veia chico
+   aunque la caja fuera enorme. Ajustado el viewBox al contenido,
+   con margen por si Instrument Serif monta mas ancho que la
+   fuente de respaldo. overflow:visible evita cualquier recorte. */
+.hero-name-svg { width:min(92vw,980px); max-height:44vh; }
+
+/* 2 · "MIS XV ANOS" sigue grande, pero pegado al nombre para
+      que lean como una sola pieza y no como dos bloques */
+.antetitulo { margin:0 0 clamp(8px,1.6vh,18px); letter-spacing:.22em; }
+
+/* 3 · La rosa deja de abrir un hueco entre nombre y fecha */
+.rosa-portada { margin:clamp(6px,1.4vh,16px) auto clamp(4px,1vh,12px); scale:.82; }
+
+/* 4 · La fecha sube de rango: es el segundo dato en importancia */
+.fecha-portada { margin-top:clamp(18px,3.2vh,38px); gap:6px; }
+.fecha-portada span { font-size:clamp(1.5rem,4.8vw,2.5rem); }
+
+/* 5 · La nota cambia de voz, no de tamano: serif en cursiva en
+      vez de una tercera linea de versalitas espaciadas */
+.nota-equinoccio {
+  margin-top:clamp(12px,2vh,22px);
+  font-family:var(--serif); font-style:italic; font-weight:400;
+  font-size:clamp(.95rem,1.8vw,1.15rem);
+  text-transform:none; letter-spacing:.01em;
+}
+
+/* Aviso del rojo bajo el codigo de vestimenta: es una regla,
+   no una nota al pie, asi que va en pildora con punto rojo. */
+.aviso-rojo {
+  display:inline-flex; align-items:center; gap:11px;
+  margin:clamp(16px,3vw,26px) auto 0; padding:12px 20px;
+  max-width:min(580px,92%); text-align:left;
+  border:1px solid rgba(200,29,59,.34); border-radius:999px;
+  background:rgba(200,29,59,.06);
+  font-family:var(--sans); font-weight:600; font-size:.68rem;
+  letter-spacing:.13em; text-transform:uppercase; line-height:1.55;
+  color:var(--rojo);
+}
+.aviso-rojo i {
+  flex:none; width:10px; height:10px; border-radius:50%;
+  background:var(--rojo);
+}
+/* .seccion topa en 480px menos padding = 400px utiles, y el aviso
+   no cabe en una linea. En pantalla ancha se sale de ese cajon. */
+@media (min-width: 680px) {
+  .aviso-rojo { max-width: none; width: max-content; }
 }
