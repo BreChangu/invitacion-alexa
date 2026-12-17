@@ -552,3 +552,64 @@ h1, h2, p, ul { margin: 0; }
  .hero-revealed .antetitulo,.hero-revealed .fecha-portada,.hero-revealed .nota-equinoccio,.hero-revealed .baja { animation:none!important; opacity:1; translate:0 0; }
  .is-opening .solapa-romantica,.is-opening .umbral { animation-duration:180ms!important; animation-delay:0ms!important; }
 }
+
+/* =========================================================
+   RITMO
+   El cuerpo venía en cinco bloques de texto centrado, mismo
+   ancho, todos en crema, uno tras otro. Casi 3000 px sin un
+   cambio de ritmo. Eso es lo que lo apagaba frente a la portada.
+   ========================================================= */
+
+/* 1 · Los nombres sobre un rosa muy leve, para cortar el crema
+       antes de que se haga largo. */
+.seccion.familia {
+  max-width: none;
+  padding-left: var(--margen);
+  padding-right: var(--margen);
+  background: linear-gradient(180deg, #FFF7F8 0%, #FBEBEE 50%, #FFF7F8 100%);
+}
+.seccion.familia > * { max-width: 420px; margin-left: auto; margin-right: auto; }
+
+/* 2 · El código de vestimenta pasa a banda de vino y la pareja
+       deja de flotar en crema: se vuelve el centro de su pantalla. */
+.seccion.vestimenta {
+  max-width: none;
+  padding: 74px var(--margen) 78px;
+  color: var(--papel);
+  background: linear-gradient(140deg, #5E0C1D 0%, #8E132B 58%, #B01B38 100%);
+}
+.seccion.vestimenta > * { max-width: 420px; margin-left: auto; margin-right: auto; }
+.seccion.vestimenta .rotulo { color: rgba(255,251,249,.74); }
+.seccion.vestimenta .vals {
+  height: clamp(200px, 48vw, 300px);
+  color: var(--papel);
+  opacity: .97;
+}
+.seccion.vestimenta .destacado { color: var(--papel); font-size: clamp(2rem, 9vw, 2.7rem); }
+
+/* 3 · La hora de cada acto deja de ser un dato al pie. */
+.programa .hora {
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 6.5vw, 1.95rem);
+  font-style: italic;
+  color: var(--rojo);
+}
+
+/* 4 · Las rosas de la portada asoman en la esquina de regalos.
+       Es la misma imagen, enmascarada para que se funda con el
+       papel en vez de recortarse con borde. */
+.seccion.regalos { position: relative; overflow: hidden; }
+.seccion.regalos::before {
+  content: "";
+  position: absolute;
+  right: -12%;
+  bottom: -8%;
+  width: 66%;
+  height: 72%;
+  background: url("assets/portada-floral.png") no-repeat 90% 88% / 360% auto;
+  opacity: .52;
+  -webkit-mask-image: radial-gradient(72% 72% at 80% 78%, #000 34%, transparent 74%);
+  mask-image: radial-gradient(72% 72% at 80% 78%, #000 34%, transparent 74%);
+  pointer-events: none;
+}
+.seccion.regalos > * { position: relative; z-index: 1; }
