@@ -581,3 +581,40 @@ h1, h2, p, ul { margin: 0; }
 }
 /* [hidden] pierde contra el display del boton, hay que forzarlo. */
 .music-control[hidden] { display: none !important; }
+
+/* =========================================================
+   JERARQUIA DE LA PORTADA
+   El nombre pasaba de 650px (45% de una pantalla de 1440) a
+   dominar de verdad. "SABADO" y la nota del equinoccio eran
+   las dos versalitas chiquitas espaciadas: competian entre si
+   y no ganaba ninguna, asi que la nota cambia de voz en vez
+   de solo cambiar de tamano.
+   ========================================================= */
+
+/* 1 · El nombre manda */
+/* El texto solo ocupaba 341 de las 800 unidades del viewBox: el
+   57% de la caja era aire y por eso el nombre se veia chico
+   aunque la caja fuera enorme. Ajustado el viewBox al contenido,
+   con margen por si Instrument Serif monta mas ancho que la
+   fuente de respaldo. overflow:visible evita cualquier recorte. */
+.hero-name-svg { width:min(92vw,980px); max-height:44vh; }
+
+/* 2 · "MIS XV ANOS" sigue grande, pero pegado al nombre para
+      que lean como una sola pieza y no como dos bloques */
+.antetitulo { margin:0 0 clamp(8px,1.6vh,18px); letter-spacing:.22em; }
+
+/* 3 · La rosa deja de abrir un hueco entre nombre y fecha */
+.rosa-portada { margin:clamp(6px,1.4vh,16px) auto clamp(4px,1vh,12px); scale:.82; }
+
+/* 4 · La fecha sube de rango: es el segundo dato en importancia */
+.fecha-portada { margin-top:clamp(18px,3.2vh,38px); gap:6px; }
+.fecha-portada span { font-size:clamp(1.5rem,4.8vw,2.5rem); }
+
+/* 5 · La nota cambia de voz, no de tamano: serif en cursiva en
+      vez de una tercera linea de versalitas espaciadas */
+.nota-equinoccio {
+  margin-top:clamp(12px,2vh,22px);
+  font-family:var(--serif); font-style:italic; font-weight:400;
+  font-size:clamp(.95rem,1.8vw,1.15rem);
+  text-transform:none; letter-spacing:.01em;
+}
