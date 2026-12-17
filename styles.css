@@ -459,3 +459,89 @@ img, svg { max-width: 100%; }
 .music-control.is-playing .music-play { opacity:0; }
 .music-control.is-playing .music-pause { opacity:1; animation:music-pulse 1.8s ease-in-out infinite; }
 @keyframes music-pulse { 50% { transform:scale(1.14); } }
+/* =========================================================
+   AJUSTES DE ALINEACIÓN, ESCALA Y AIRE
+   ========================================================= */
+
+/* 1 · HERO: los tres elementos sobre el mismo eje ----------- */
+.hero-copy { gap: 20px; }
+.hero-name-svg { width: clamp(320px, 48vw, 620px); }
+.seccion, .bloque-historia, .bloque-detalles { padding-block: clamp(72px, 10vw, 120px); }
+
+/* 2 · HISTORIA Y FAMILIA ------------------------------------ */
+.personas {
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 600; line-height: 1.45;
+}
+.familia { gap: 14px; }
+.familia .rotulo { margin-top: 18px; }
+.familia .filete-ancho { margin: 22px 0 4px; }
+@media (min-width: 860px) {
+  .bloque-historia { align-items: start; }
+  .familia { text-align: left; align-items: flex-start; }
+  .cita { text-align: left; }
+}
+
+/* 3 · TÍTULOS DE SECCIÓN CON PRESENCIA ---------------------- */
+.cabecera {
+  display: flex; flex-direction: column; gap: 8px;
+  margin: 0 auto 44px; text-align: center;
+}
+.eyebrow {
+  font-family: var(--sans); font-weight: 600;
+  font-size: .68rem; letter-spacing: .24em; text-transform: uppercase;
+  color: var(--rojo);
+}
+.eyebrow.claro { color: rgba(255,251,249,.78); }
+.titulo-seccion {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+  letter-spacing: -.02em; line-height: 1.1;
+  color: var(--rojo-oscuro);
+}
+.titulo-seccion.claro { color: var(--papel); }
+.subtitulo-seccion {
+  font-family: var(--sans); font-weight: 500; font-size: 1rem;
+  color: rgba(255,251,249,.76);
+}
+.rotulo-seccion { display: none; }
+.despedida { font-size: clamp(2rem, 4vw, 3rem); }
+
+/* 4 · TARJETAS GEMELAS AL MISMO NIVEL ----------------------- */
+.hora-pendiente { display: none; }
+.hora:empty + .hora-pendiente {
+  display: inline-flex; align-items: center;
+  padding: 9px 18px; border-radius: 999px;
+  border: 1px solid rgba(200,29,59,.38); background: transparent;
+  font-family: var(--sans); font-weight: 600; font-size: .74rem;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--rojo);
+}
+
+.bloque-detalles .seccion {
+  align-items: flex-start; justify-content: space-between;
+  text-align: left; gap: 14px;
+}
+.titulo-tarjeta {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  letter-spacing: -.02em; line-height: 1.08;
+  color: var(--rojo);
+}
+.bloque-detalles .eyebrow { margin-bottom: -4px; }
+.vestimenta .rotulo { display: none; }
+.destacado { margin-top: 2px; }
+.regalos .parrafo, .regalos .apunte { text-align: left; }
+.opciones { justify-content: flex-start; }
+
+/* El texto del SVG va centrado en su caja, así que alinear la
+   píldora y la fecha a la izquierda las dejaba fuera de eje con
+   el nombre. Los tres comparten el centro de la misma columna:
+   eje exacto, que es lo que importa. El bloque entero sigue
+   colocado a la izquierda en escritorio. */
+.hero-copy { align-items: center; text-align: center; }
+.fecha-portada { align-items: center; }
+@media (min-width: 900px) {
+  .hero-copy { align-items: center; text-align: center; }
+  .fecha-portada { align-items: center; }
+  .baja { align-self: center; margin-left: 38%; }
+}
