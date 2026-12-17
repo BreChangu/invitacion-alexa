@@ -484,9 +484,17 @@ h1, h2, p, ul { margin: 0; }
 /* Sobre romántico con sello de lacre */
 .umbral { position:fixed; inset:0; z-index:100; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px; overflow:hidden; background:var(--papel); cursor:pointer; }
 .umbral:focus-visible { outline:2px solid var(--oro); outline-offset:-8px; }
-.sobre-cerrado { position:relative; inset:auto; width:min(88vw,440px); height:auto; aspect-ratio:1.45 / 1; overflow:hidden; isolation:isolate; border:1px solid rgba(90,45,55,.08); border-radius:3px; background:linear-gradient(145deg,#D42646,#A11530); box-shadow:0 24px 60px rgba(90,45,55,.14); }
+.sobre-cerrado { position:relative; inset:auto; width:min(88vw,440px); height:auto; aspect-ratio:1.45 / 1; isolation:isolate; perspective:1200px; border:1px solid rgba(90,45,55,.08); border-radius:3px; background:linear-gradient(145deg,#D42646,#A11530); box-shadow:0 24px 60px rgba(90,45,55,.14); }
 .cuerpo-sobre { position:absolute; inset:0; background:linear-gradient(145deg,#D42646,#A11530); }
-.solapa-romantica { position:absolute; inset:0 0 auto; z-index:2; height:58%; clip-path:polygon(0 0,100% 0,50% 100%); background:linear-gradient(180deg,#E23C59 0%,#C81D3B 80%,#A11530 100%); filter:drop-shadow(0 6px 10px rgba(90,45,55,.18)); transform-origin:50% 0; transform-style:preserve-3d; backface-visibility:visible; }
+.solapa-romantica { position:absolute; inset:0 0 auto; z-index:2; height:58%;
+  /* Solo gira. El recorte vive en el hijo: Safari rasteriza el
+     clip-path en plano y luego aplica la rotacion 3D, y si van en
+     el mismo nodo el recorte queda desfasado y se ve cortado. */
+  transform-origin:50% 0; will-change:transform; }
+.solapa-cara { position:absolute; inset:0; display:block;
+  -webkit-clip-path:polygon(0 0,100% 0,50% 100%);
+          clip-path:polygon(0 0,100% 0,50% 100%);
+  background:linear-gradient(160deg,#C81D3B,#8E132B); }
 .sello-lacre { position:absolute; z-index:3; left:50%; top:58%; width:clamp(48px,11vw,62px); aspect-ratio:1; display:grid; place-items:center; translate:-50% -50%; border-radius:47% 53% 50% 46% / 52% 46% 54% 48%; color:var(--rojo-oscuro); background:radial-gradient(circle at 34% 28%,#f1d5ad 0%,var(--oro) 62%,#c99165 100%); border:1px solid rgba(255,255,255,.58); box-shadow:inset 0 2px 3px rgba(255,255,255,.35),inset 0 -3px 5px rgba(85,35,25,.16),0 4px 10px rgba(90,45,55,.18); transition:opacity 300ms ease,scale 300ms ease; }
 .sello-lacre::before { content:""; position:absolute; inset:4px; border:1px solid rgba(142,19,43,.32); border-radius:inherit; }
 .sello-lacre span { font-family:var(--serif); font-size:1.18rem; letter-spacing:.04em; }
@@ -495,7 +503,7 @@ h1, h2, p, ul { margin: 0; }
 .is-opening .solapa-romantica { animation:romantic-flap 550ms cubic-bezier(.4,0,.2,1) 250ms forwards; }
 .is-opening .umbral { animation:romantic-overlay 400ms ease 700ms forwards; }
 .abierta .umbral { display:none; }
-@keyframes romantic-flap { to { transform:perspective(1000px) rotateX(180deg); } }
+@keyframes romantic-flap { to { transform:rotateX(-178deg); } }
 @keyframes romantic-overlay { to { opacity:0; visibility:hidden; } }
 
 /* Cuenta regresiva */
