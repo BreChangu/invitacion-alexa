@@ -138,8 +138,24 @@ function sincronizarMusica() {
   controlMusica.setAttribute("aria-pressed", String(activo));
   controlMusica.setAttribute("aria-label", activo ? "Pausar música" : "Reproducir música");
 }
+/* Entra con un fundido de 2s en vez de arrancar a todo volumen.
+   play() se llama dentro del click en el sobre, asi que cuenta
+   como gesto del usuario y el navegador no la bloquea. */
+const VOLUMEN = 0.55;
 async function reproducirMusica() {
-  try { await audioFondo.play(); } catch { /* el navegador puede esperar al toque en el control */ }
+  try {
+    audioFondo.volume = 0;
+    await audioFondo.play();
+    const paso = VOLUMEN / 40;
+    const subir = setInterval(() => {
+      const v = Math.min(VOLUMEN, audioFondo.volume + paso);
+      audioFondo.volume = v;
+      if (v >= VOLUMEN) clearInterval(subir);
+    }, 50);
+  } catch {
+    /* Si el navegador la bloquea, el control queda para tocarlo. */
+    audioFondo.volume = VOLUMEN;
+  }
   sincronizarMusica();
 }
 controlMusica.addEventListener("click", async () => {
