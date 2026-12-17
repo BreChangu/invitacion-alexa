@@ -224,4 +224,59 @@ if ("IntersectionObserver" in window && !sinMovimiento) {
   bloques.forEach((b) => ojo.observe(b));
 } else {
   bloques.forEach((b) => b.classList.add("visible"));
+<<<<<<< HEAD
+=======
+  const n = document.querySelector('[data-t="dias"]');
+  if (n && DIAS !== null) n.textContent = DIAS;
+}
+
+/* ---------------------------------------------------------------
+   PARALAJE DEL CIELO
+   La sección de la cuenta regresiva se mueve con la página, pero
+   sus estrellas van más lento. Un solo listener, atado a rAF.
+   --------------------------------------------------------------- */
+const cielo = document.querySelector(".cuenta");
+const actoDos = document.querySelector(".acto.der");
+const raiz = document.documentElement;
+if (!sinMovimiento) {
+  let pedido = false;
+  const mueve = () => {
+    pedido = false;
+
+    /* EL DÍA QUE CAE.
+       El azul entra en un tramo largo que arranca en el segundo
+       acto y termina cuando la banda de la cuenta sale por arriba.
+       La letra, en cambio, voltea en un tramo corto justo cuando
+       esa banda tapa casi toda la pantalla, que es donde no se nota. */
+    if (!cielo) return;
+    const r = cielo.getBoundingClientRect();
+
+    const suave = (a, b, x) => {
+      const u = Math.max(0, Math.min(1, (x - a) / (b - a)));
+      return u * u * (3 - 2 * u);
+    };
+
+    if (actoDos) {
+      const arranque = actoDos.getBoundingClientRect().top + scrollY - innerHeight * 0.8;
+      const meta = r.top + scrollY + r.height - innerHeight * 0.25;
+      const avance = meta > arranque ? (scrollY - arranque) / (meta - arranque) : 0;
+      raiz.style.setProperty("--velo", suave(0, 1, Math.max(0, Math.min(1, avance))).toFixed(3));
+    }
+
+    const paso = Math.max(0, Math.min(1,
+      (innerHeight - r.top) / (innerHeight + r.height)));
+    raiz.style.setProperty("--t", paso.toFixed(3));
+    raiz.style.setProperty("--letra", suave(.42, .62, paso).toFixed(3));
+
+    /* Las estrellas van más lento que la sección que las lleva. */
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const centro = r.top + r.height / 2 - innerHeight / 2;
+    cielo.style.setProperty("--py", (-centro * 0.14).toFixed(1) + "px");
+  };
+  addEventListener("scroll", () => {
+    if (!pedido) { pedido = true; requestAnimationFrame(mueve); }
+  }, { passive: true });
+  addEventListener("resize", mueve, { passive: true });
+  mueve();
+>>>>>>> 12d8b2408de790e4790cc56d6d784b245ccf2927
 }

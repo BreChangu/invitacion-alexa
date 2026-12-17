@@ -4,6 +4,7 @@
    ========================================================= */
 :root {
   color-scheme: only light;
+<<<<<<< HEAD
   --papel: #FFFBF9;
   --rojo: #C81D3B;
   --rojo-oscuro: #8E132B;
@@ -11,6 +12,22 @@
   --coral: #E85D75;
   --oro: #E2B488;
   --tinta: #2B1D20;
+=======
+  --noche:  #0E1428;   /* el cielo antes de abrir */
+  --papel:  #F4EADC;   /* marfil cálido */
+
+  /* --t lo pone el script: 0 arriba, 1 abajo. El avance llega al
+     final antes que el scroll, para que el cambio no se arrastre. */
+  --t: 0;
+  --velo: 0;
+  --letra: 0;
+
+  /* La tinta y los acentos se aclaran conforme el fondo se hace azul. */
+  --tinta: color-mix(in oklab, #241A1B, #FBF7EF calc(var(--letra) * 100%));
+  --rojo:  color-mix(in oklab, #8E1428, #F2BFCB calc(var(--letra) * 100%));
+  --rojo-firme: #8E1428;   /* el cierre no se aclara: lleva su propio fondo */
+  --oro:   color-mix(in oklab, #B99447, #E7D4A6 calc(var(--letra) * 100%));
+>>>>>>> 12d8b2408de790e4790cc56d6d784b245ccf2927
 
   --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
   --sans:  "Jost", "Futura", "Avenir Next", system-ui, sans-serif;
@@ -48,6 +65,22 @@ body::after {
   opacity: .5;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .22 .13 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+/* =========================================================
+   EL DÍA QUE CAE
+   El papel se va al azul en un tramo largo y suave que arranca
+   en el segundo acto. El script pone --velo y --letra; la letra
+   voltea al final, tapada por la banda de la cuenta regresiva.
+   ========================================================= */
+.luz {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #0C1226 0%, #16203C 52%, #273358 100%);
+  opacity: var(--velo, 0);
+}
+.portada, main { position: relative; z-index: 1; }
+
 h1, h2, p, ul { margin: 0; }
 .plantilla { display: none; }
 
@@ -63,16 +96,66 @@ h1, h2, p, ul { margin: 0; }
 
 .rosa { display: block; width: 66px; height: 80px; color: var(--rojo); }
 .filete { display: block; width: 44px; height: 1px; background: var(--oro); margin: 14px auto; }
+
+/* Encabezado de sección, con dos hilos a los lados. */
+.rotulo-seccion {
+  display: flex; align-items: center; gap: 14px;
+  width: 100%; max-width: 300px; margin: 0 auto 38px;
+  font-family: var(--sans); font-weight: 400;
+  font-size: .72rem; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--rojo);
+}
+/* Los hilos crecen desde la palabra hacia afuera.
+   Va con animation y no con transition: la regla .js .aparece > *
+   reescribe el transition de los hijos y se lo come. */
+.rotulo-seccion i { flex: 1; height: 1px; background: rgba(185,148,71,.5); }
+.rotulo-seccion i:first-child { clip-path: inset(0 0 0 100%); }
+.rotulo-seccion i:last-child  { clip-path: inset(0 100% 0 0); }
+.rotulo-seccion.visible i { animation: abreHilo 1.15s var(--suave) .3s forwards; }
+@keyframes abreHilo { to { clip-path: inset(0); } }
+.rotulo-seccion span { white-space: nowrap; }
+
+/* El acto se marca con trazos verticales que se dibujan,
+   no con un numeral compuesto: va con el rótulo del nombre. */
+.marca {
+  display: block;
+  width: 15px; height: auto;
+  margin: 0 auto 16px;
+  color: rgba(185,148,71,.95);
+}
+.marca path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.aparece.visible .marca path {
+  animation: escribe .62s cubic-bezier(.4,0,.3,1) forwards;
+  animation-delay: calc(.3s + var(--i) * .16s);
+}
+
+/* Separador punteado, como el de la primera versión. */
+.punteado {
+  display: block;
+  width: 300px; max-width: calc(100% - var(--margen) * 2);
+  height: 1px;            /* con alto 0 el IntersectionObserver nunca lo ve */
+  margin: 0 auto;
+  background-image: repeating-linear-gradient(to right,
+    rgba(185,148,71,.55) 0 6px, transparent 6px 13px);
+  clip-path: inset(0 50%);
+  transition: clip-path 1.1s var(--suave) .2s;
+}
+.punteado.visible { clip-path: inset(0 0); }
+
+/* Sin hora todavía, el renglón no deja hueco. */
+.hora:empty { display: none; }
 .filete-ancho {
   display: block;
   width: 190px;
   max-width: 100%;
   height: 1px;
   background: rgba(185,148,71,.55);
-  scale: 0 1;
-  transition: scale 1.1s var(--suave) .25s;
+  /* Se recorta, no se escala: escalado a 0 el ancho es 0
+     y el IntersectionObserver nunca lo da por visible. */
+  clip-path: inset(0 50%);
+  transition: clip-path 1.1s var(--suave) .25s;
 }
-.visible .filete-ancho, .filete-ancho.visible { scale: 1 1; }
+.visible .filete-ancho, .filete-ancho.visible { clip-path: inset(0 0); }
 
 /* =========================================================
    PORTADA
@@ -84,6 +167,174 @@ h1, h2, p, ul { margin: 0; }
   overflow: hidden;
 }
 
+<<<<<<< HEAD
+=======
+/* ---------- la apertura ----------
+   Capas: cielo (1) · umbral (2) · sol (3) · cubierta (4).
+   El cielo pertenece a la portada, así que cuando el amanecer
+   termina no queda nada que retirar: una sola animación. */
+.portada { --p: .86; background: var(--papel); }
+
+.cielo { position: absolute; inset: 0; z-index: 1; }
+.capa { position: absolute; inset: 0; opacity: 0; }
+.a1 {
+  background:
+    radial-gradient(1.4px 1.4px at 14% 18%, rgba(255,250,235,.85), transparent 60%),
+    radial-gradient(1.2px 1.2px at 31% 52%, rgba(255,250,235,.7), transparent 60%),
+    radial-gradient(1.6px 1.6px at 47% 23%, rgba(255,250,235,.8), transparent 60%),
+    radial-gradient(1.1px 1.1px at 22% 74%, rgba(255,250,235,.6), transparent 60%),
+    radial-gradient(1.4px 1.4px at 63% 65%, rgba(255,250,235,.7), transparent 60%),
+    radial-gradient(1.2px 1.2px at 8% 42%, rgba(255,250,235,.65), transparent 60%),
+    radial-gradient(1.5px 1.5px at 54% 86%, rgba(255,250,235,.7), transparent 60%),
+    radial-gradient(1.2px 1.2px at 38% 8%, rgba(255,250,235,.6), transparent 60%),
+    linear-gradient(170deg, #060A16 0%, var(--noche) 55%, #1B2340 100%);
+  background-repeat: no-repeat;
+}
+.a2 { background: linear-gradient(180deg, #1C2748 0%, #32457E 38%, #5A74B0 72%, #93AAD8 100%); }
+.a3 { background: linear-gradient(180deg, #7E91BD 0%, #B9C4DC 36%, #DFDFDC 70%, #F2EDE2 100%); }   /* termina en tono papel, no en gris frío */
+.a4 { background: var(--papel); }
+
+.umbral {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+}
+.umbral:focus-visible { outline: 2px solid var(--oro); outline-offset: -10px; }
+.mitad-noche {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--p) * 100%);
+  background:
+    radial-gradient(1.4px 1.4px at 14% 18%, rgba(255,250,235,.85), transparent 60%),
+    radial-gradient(1.2px 1.2px at 31% 52%, rgba(255,250,235,.7), transparent 60%),
+    radial-gradient(1.6px 1.6px at 47% 23%, rgba(255,250,235,.8), transparent 60%),
+    radial-gradient(1.1px 1.1px at 22% 74%, rgba(255,250,235,.6), transparent 60%),
+    radial-gradient(1.4px 1.4px at 63% 65%, rgba(255,250,235,.7), transparent 60%),
+    radial-gradient(1.2px 1.2px at 8% 42%, rgba(255,250,235,.65), transparent 60%),
+    radial-gradient(1.5px 1.5px at 54% 86%, rgba(255,250,235,.7), transparent 60%),
+    radial-gradient(1.2px 1.2px at 38% 8%, rgba(255,250,235,.6), transparent 60%),
+    linear-gradient(170deg, #060A16 0%, var(--noche) 55%, #1B2340 100%);
+  background-repeat: no-repeat;
+}
+.centro {
+  position: absolute;
+  top: 26%; bottom: 26%; left: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--oro) 18%, var(--oro) 82%, transparent);
+  opacity: .4;
+}
+.divisor {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: calc(var(--p) * 100%);
+  width: 1px;
+  background: rgba(185,148,71,.6);
+  translate: -.5px 0;
+}
+.pista {
+  position: absolute;
+  left: 50%; bottom: 8%;
+  translate: -50% 0;
+  padding: 9px 17px 8px;
+  border-radius: 100px;
+  background: rgba(14,20,40,.62);
+  color: #F3E7D3;
+  white-space: nowrap;
+  animation: respira 2.6s ease-in-out infinite;
+}
+@keyframes respira { 50% { opacity: .5; } }
+
+.sol-capa { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+
+/* =========================================================
+   LLUVIA DE ROSAS
+   A Santa Teresita se le recuerda por su lluvia de rosas, y
+   la misa es en su parroquia. Los pétalos caen detrás del
+   texto, pocos y tenues: adorno que significa algo, no nieve.
+   ========================================================= */
+.petalos {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+.abriendo .petalos { animation: entran-petalos 2s var(--suave) 4.6s forwards; }
+@keyframes entran-petalos { to { opacity: 1; } }
+
+.petalo {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--w);
+  height: auto;
+  color: var(--rojo);
+  opacity: var(--o);
+  will-change: transform;
+  animation: cae var(--d) linear var(--t) infinite;
+}
+@keyframes cae {
+  0%   { translate: 0 -12vh;  rotate: 0deg; }
+  35%  { translate: 3.5vw 28vh; }
+  70%  { translate: -2.5vw 66vh; }
+  100% { translate: 1.5vw 114vh; rotate: var(--g); }
+}
+@media (prefers-reduced-motion: reduce) { .petalos { display: none; } }
+/* mientras está cerrada, el toque debe llegar al umbral */
+.cerrada .cubierta { pointer-events: none; }
+.sol {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--ps, var(--p)) * 100%);
+  width: 54px; height: 54px;
+  translate: -50% -50%;
+  border: 1px solid var(--oro);
+  border-radius: 50%;
+  background: linear-gradient(90deg, #1B2340 0 50%, #FBF3E4 50% 100%);
+  box-shadow: 0 0 0 7px rgba(185,148,71,.14), 0 0 34px rgba(251,243,228,.35);
+}
+
+/* ---------- el amanecer, de un solo tirón ---------- */
+/* la noche ya cubre toda la pantalla: este relevo es invisible */
+.abriendo .umbral {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0s .18s, visibility 0s .18s;
+}
+.abriendo .capa {
+  animation-duration: 3.2s;
+  animation-timing-function: cubic-bezier(.42,0,.62,1);
+  animation-fill-mode: forwards;
+}
+.abriendo .a1 { animation-name: k1; }
+.abriendo .a2 { animation-name: k2; }
+.abriendo .a3 { animation-name: k3; }
+.abriendo .a4 { animation-name: k4; }
+@keyframes k1 { 0%{opacity:0} 4%{opacity:1} 38%{opacity:1} 58%{opacity:0} 100%{opacity:0} }
+@keyframes k2 { 0%{opacity:0} 28%{opacity:0} 48%{opacity:1} 68%{opacity:1} 82%{opacity:0} 100%{opacity:0} }
+@keyframes k3 { 0%{opacity:0} 56%{opacity:0} 80%{opacity:1} 100%{opacity:1} }
+@keyframes k4 { 0%{opacity:0} 78%{opacity:0} 100%{opacity:1} }
+
+/* El sol sube y se disuelve al ritmo del amanecer: nunca crece
+   de golpe ni se pone blanco mientras el cielo sigue oscuro. */
+.abriendo .sol { animation: sale-sol 2.5s cubic-bezier(.42,0,.58,1) .1s forwards; }
+@keyframes sale-sol {
+  0%   { translate: -50% -50%; scale: 1; }
+  30%  { background: #CBD9F2; border-color: rgba(226,236,255,.9);
+         box-shadow: 0 0 0 10px rgba(203,217,242,.18), 0 0 70px 18px rgba(203,217,242,.42); }
+  62%  { translate: -50% -130%; scale: 1.7; background: #EDF3FF;
+         box-shadow: 0 0 0 16px rgba(237,243,255,.22), 0 0 120px 44px rgba(226,236,255,.58); opacity: 1; }
+  82%  { opacity: .4; }
+  100% { translate: -50% -300%; scale: 3.2; background: #FBFCFF; opacity: 0; }
+}
+
+
+
+.abierta .umbral { display: none; }
+
+>>>>>>> 12d8b2408de790e4790cc56d6d784b245ccf2927
 /* ---------- la cubierta ---------- */
 .cubierta {
   position: absolute;
@@ -101,15 +352,59 @@ h1, h2, p, ul { margin: 0; }
   background: none;
 }
 .antetitulo { color: var(--rojo); margin-bottom: 18px; }
-.nombre {
-  font-weight: 300;
-  font-size: clamp(2.5rem, 13vw, 3.9rem);
-  line-height: 1.04;
-  letter-spacing: .13em;
-  text-transform: uppercase;
-  text-indent: .13em;
+/* El nombre es un rótulo dibujado, no texto compuesto.
+   La versión en texto queda para lectores de pantalla. */
+.nombre { margin: 0; }
+.vo {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
-.rosa-portada { margin: 24px auto 20px; }
+.titulo {
+  display: block;
+  width: min(100%, 420px);
+  height: auto;
+  margin: 0 auto;
+  color: var(--tinta);
+}
+.titulo path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.abriendo .titulo path {
+  animation: escribe .52s cubic-bezier(.5,.05,.4,1) forwards;
+  animation-delay: calc(2.52s + var(--i) * .052s);
+}
+@keyframes escribe { to { stroke-dashoffset: 0; } }
+/* El retrato va bajo el rótulo y por debajo de él en jerarquía:
+   el nombre manda, la figura acompaña. El disco de oro detrás
+   la despega del papel sin necesidad de marco. */
+.retrato-portada {
+  display: block;
+  height: clamp(168px, 36vh, 320px);
+  width: auto;
+  max-width: 88%;
+  object-fit: contain;
+  margin: 10px auto 14px;
+  position: relative;
+}
+.retrato-portada::after { content: ""; }
+.cubierta { --disco: clamp(150px, 31vh, 280px); }
+.retrato-marco {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin: 8px auto 12px;
+}
+.retrato-marco::before {
+  content: "";
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  translate: -50% 0;
+  width: var(--disco);
+  height: var(--disco);
+  border-radius: 50%;
+  background: var(--oro);
+  opacity: .82;
+}
+.retrato-marco .retrato-portada { margin: 0; }
 .fecha-portada { display: flex; flex-direction: column; gap: 5px; }
 .fecha-portada b {
   font-family: var(--sans);
@@ -121,18 +416,40 @@ h1, h2, p, ul { margin: 0; }
 }
 .fecha-portada span { font-size: 1.4rem; font-style: italic; font-weight: 400; }
 .fecha-portada em { font-style: normal; }
-.nota-equinoccio { margin-top: 22px; color: rgba(36,26,27,.52); font-size: .58rem; }
+.nota-equinoccio { margin-top: 22px; color: color-mix(in oklab, var(--tinta), transparent 48%); font-size: .58rem; }
 
 /* entrada de la cubierta, una vez abierta */
 .cubierta > * { opacity: 0; translate: 0 14px; }
 .abriendo .cubierta > * { animation: entra .9s var(--suave) forwards; }
 .abriendo .antetitulo    { animation-delay: 2.35s; }
 .abriendo .nombre        { animation-delay: 2.48s; }
-.abriendo .rosa-portada  { animation-delay: 2.66s; }
-.abriendo .fecha-portada { animation-delay: 2.82s; }
-.abriendo .nota-equinoccio { animation-delay: 2.96s; }
-.abriendo .baja          { animation-delay: 3.2s; }
+/* El retrato no entra con los demás: tiene su propia coreografía
+   más abajo. El marco se deja ver de una vez y lo que se anima
+   son el disco y la figura. */
+.abriendo .retrato-marco { animation: none; opacity: 1; translate: 0 0; }
+.abriendo .fecha-portada { animation-delay: 5.35s; }
+.abriendo .nota-equinoccio { animation-delay: 5.5s; }
+.abriendo .baja          { animation-delay: 5.75s; }
 @keyframes entra { to { opacity: 1; translate: 0 0; } }
+
+/* =========================================================
+   EL REMATE
+   El sol se apaga a los 2.6 s y en ese mismo instante brota
+   el disco de oro donde estaba: el sol del equinoccio se
+   convierte en el halo de Alexa. Ella sube después, saliendo
+   del disco de abajo hacia arriba.
+   ========================================================= */
+.retrato-marco::before { scale: 0; }
+.abriendo .retrato-marco::before {
+  animation: brota 820ms cubic-bezier(.3,1.3,.45,1) 3.85s forwards;
+}
+@keyframes brota { to { scale: 1; } }
+
+.retrato-portada { opacity: 0; translate: 0 26px; scale: .965; }
+.abriendo .retrato-portada {
+  animation: asoma 1.05s cubic-bezier(.2,.72,.26,1) 4.25s forwards;
+}
+@keyframes asoma { to { opacity: 1; translate: 0 0; scale: 1; } }
 
 .baja {
   position: absolute;
@@ -160,7 +477,7 @@ h1, h2, p, ul { margin: 0; }
   text-align: center;
 }
 .rotulo { color: var(--rojo); }
-.parrafo { max-width: 22em; color: rgba(36,26,27,.82); }
+.parrafo { max-width: 22em; color: color-mix(in oklab, var(--tinta), transparent 18%); }
 
 .cita {
   max-width: 15em;
@@ -173,9 +490,52 @@ h1, h2, p, ul { margin: 0; }
 
 .familia { gap: 12px; padding-top: 10px; }
 .personas { font-size: 1.32rem; line-height: 1.55; }
-.personas span { font-style: italic; color: rgba(36,26,27,.5); font-size: .95rem; }
+.personas span { font-style: italic; color: color-mix(in oklab, var(--tinta), transparent 50%); font-size: .95rem; }
 .familia .filete-ancho { margin: 26px 0; }
 
+<<<<<<< HEAD
+=======
+.cuenta {
+  position: relative;
+  max-width: none;
+  gap: 4px;
+  min-height: 58vh;
+  justify-content: center;
+  padding: 62px var(--margen) 58px;
+  color: var(--papel);
+  --py: 0px;
+  overflow: hidden;
+  background: linear-gradient(170deg, #070C1C 0%, var(--noche) 58%, #1B2340 100%);
+}
+/* El cielo va más lento que el scroll: la sección se mueve,
+   las estrellas se quedan atrás. */
+.cuenta::before {
+  content: "";
+  position: absolute;
+  inset: -24% 0;
+  background:
+    radial-gradient(1.4px 1.4px at 12% 24%, rgba(255,250,235,.8), transparent 60%),
+    radial-gradient(1.2px 1.2px at 34% 68%, rgba(255,250,235,.6), transparent 60%),
+    radial-gradient(1.5px 1.5px at 58% 20%, rgba(255,250,235,.7), transparent 60%),
+    radial-gradient(1.1px 1.1px at 78% 58%, rgba(255,250,235,.55), transparent 60%),
+    radial-gradient(1.3px 1.3px at 88% 28%, rgba(255,250,235,.65), transparent 60%),
+    radial-gradient(1.2px 1.2px at 22% 82%, rgba(255,250,235,.6), transparent 60%);
+  background-repeat: no-repeat;
+  translate: 0 var(--py);
+  pointer-events: none;
+}
+.cuenta > * { position: relative; z-index: 1; }
+
+.cuenta .rotulo { color: rgba(185,148,71,.95); }
+.cuenta-numero b {
+  font-weight: 300;
+  font-size: clamp(3.6rem, 18vw, 5rem);
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--papel);
+}
+
+>>>>>>> 12d8b2408de790e4790cc56d6d784b245ccf2927
 .sedes { gap: 0; padding-top: 16px; }
 .sede { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 0 30px; }
 .hora { font-family: var(--sans); font-weight: 300; letter-spacing: .14em; font-size: .95rem; }
@@ -185,7 +545,7 @@ h1, h2, p, ul { margin: 0; }
   line-height: 1.22;
   text-wrap: balance;
 }
-.direccion { font-size: 1.02rem; line-height: 1.6; color: rgba(36,26,27,.66); }
+.direccion { font-size: 1.02rem; line-height: 1.6; color: color-mix(in oklab, var(--tinta), transparent 34%); }
 .sedes .filete-ancho { align-self: center; }
 
 .vals {
@@ -209,7 +569,7 @@ h1, h2, p, ul { margin: 0; }
   margin-top: 14px;
   font-size: .95rem;
   font-style: italic;
-  color: rgba(36,26,27,.5);
+  color: color-mix(in oklab, var(--tinta), transparent 50%);
   text-wrap: balance;
 }
 
@@ -218,7 +578,7 @@ h1, h2, p, ul { margin: 0; }
   max-width: none;
   gap: 18px;
   padding: 70px var(--margen) 64px;
-  background: var(--rojo);
+  background: var(--rojo-firme);
   color: var(--papel);
 }
 .cierre > * { max-width: 420px; width: 100%; }
@@ -245,7 +605,7 @@ h1, h2, p, ul { margin: 0; }
 }
 .boton:hover { background: rgba(142,20,40,.07); }
 .boton:focus-visible { outline: 2px solid var(--oro); outline-offset: 4px; }
-.boton-principal { background: var(--papel); border-color: var(--papel); color: var(--rojo); }
+.boton-principal { background: var(--papel); border-color: var(--papel); color: var(--rojo-firme); }
 .boton-principal:hover { background: #fff; }
 .boton-claro { border-color: rgba(244,234,220,.55); color: var(--papel); }
 .boton-claro:hover { background: rgba(244,234,220,.12); }
@@ -264,14 +624,6 @@ h1, h2, p, ul { margin: 0; }
   color: rgba(244,234,220,.9);
 }
 
-.nota-prototipo {
-  padding: 22px var(--margen) 30px;
-  text-align: center;
-  font-family: var(--sans);
-  font-size: .72rem;
-  color: rgba(36,26,27,.45);
-}
-
 /* aparición al deslizar, solo con JavaScript activo */
 .js .aparece > * {
   opacity: 0;
@@ -279,6 +631,12 @@ h1, h2, p, ul { margin: 0; }
   transition: opacity .85s var(--suave), translate .85s var(--suave);
 }
 .js .aparece.visible > * { opacity: 1; translate: 0 0; }
+
+/* No todo entra igual: los actos llegan de su lado. */
+.js .acto.izq > * { translate: -20px 10px; }
+.js .acto.der > * { translate:  20px 10px; }
+.js .acto.visible > * { translate: 0 0; }
+
 .js .aparece.visible > *:nth-child(1) { transition-delay: .04s; }
 .js .aparece.visible > *:nth-child(2) { transition-delay: .14s; }
 .js .aparece.visible > *:nth-child(3) { transition-delay: .24s; }
@@ -322,6 +680,7 @@ h1, h2, p, ul { margin: 0; }
   .js .aparece > * { opacity: 1; translate: 0 0; }
   .filete-ancho { scale: 1 1; }
 }
+<<<<<<< HEAD
 
 /* Portada floral */
 .portada { height:100svh; min-height:620px; display:grid; place-items:center; padding:0; background:var(--papel); }
@@ -422,3 +781,5 @@ h1, h2, p, ul { margin: 0; }
  .hero-revealed .antetitulo,.hero-revealed .fecha-portada,.hero-revealed .nota-equinoccio,.hero-revealed .baja { animation:none!important; opacity:1; translate:0 0; }
  .is-opening .solapa-romantica,.is-opening .umbral { animation-duration:180ms!important; animation-delay:0ms!important; }
 }
+=======
+>>>>>>> 12d8b2408de790e4790cc56d6d784b245ccf2927
